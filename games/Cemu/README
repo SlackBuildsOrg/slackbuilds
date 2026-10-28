@@ -21,3 +21,5 @@ build-time dependency development/cmake-opt.
 
 If you already had vulkan-sdk from testing/graphics-updates or current
 branch, you don't need cmake-opt and can set CURRENT=ON.
+
+DISCORD=ON: enable discord-rpc support, default is DISCORD=OFF.

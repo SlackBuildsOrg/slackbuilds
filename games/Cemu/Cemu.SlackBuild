@@ -26,7 +26,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=Cemu
 VERSION=${VERSION:-2.6}
-BUILD=${BUILD:-1}
+BUILD=${BUILD:-2}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -90,9 +90,15 @@ find -L . \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \+
 
+DISCORD=${DISCORD:-OFF}
+
 sed -i 's/glm::glm/glm/' src/Common/CMakeLists.txt src/input/CMakeLists.txt
 
 if [ "${CURRENT:-OFF}" = "OFF" ]; then
+    # cmake-opt
+    if [ -f /etc/profile.d/cmake-opt.sh ]; then
+	source /etc/profile.d/cmake-opt.sh
+    fi
     # https://github.com/cemu-project/Cemu/issues/1034
     sed -i "/find_package(glslang / s|glslang|Vulkan COMPONENTS glslang|;/add_library(glslang/d;" CMakeLists.txt
     sed -i "/set(glslang_target/ s|glslang::SPIRV|Vulkan::glslang|" src/Cafe/CMakeLists.txt
@@ -106,7 +112,7 @@ cd build
     -DCMAKE_INSTALL_DOCDIR=doc/$PRGNAM-$VERSION \
     -DLIB_SUFFIX="$LIBDIRSUFFIX" \
     -DCMAKE_INSTALL_LIBDIR=lib${LIBDIRSUFFIX} \
-    -DUSE_DISCORD_RPC=OFF \
+    -DENABLE_DISCORD_RPC="${DISCORD}" \
     -DENABLE_VCPKG=OFF \
     -DEMULATOR_VERSION_MAJOR="${VERSION%.*}" \
     -DEMULATOR_VERSION_MINOR="${VERSION:2}" \

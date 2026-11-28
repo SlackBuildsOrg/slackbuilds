@@ -47,6 +47,10 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
+if [ ! "$ARCH" = "x86_64" ]; then
+  ARCH=i686
+fi
+
 set -e
 
 rm -rf $PKG

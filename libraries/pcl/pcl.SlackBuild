@@ -95,6 +95,11 @@ cd build
   make DESTDIR=$PKG install/strip
 cd ..
 
+# Fix apparent encoding of .pc files
+for pcfile in $(find $PKG -name \*.pc) ; do
+  sed -i -e '/^#include/d' $pcfile
+done
+
 # In case building with gcc14 (required when building with cudatoolkit_12)
 # and gcc14 is removed after building, include a private libstdc++.
 #

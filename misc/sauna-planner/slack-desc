@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+             |-----handy-ruler------------------------------------------------------|
+sauna-planner: sauna-planner (sauna session planner for the command line)
+sauna-planner:
+sauna-planner: sauna-planner turns the kind of sauna, its temperature, the bather's
+sauna-planner: experience and the time available into a round-by-round plan:
+sauna-planner: rounds, minutes per round, breaks, a final cool-down and water.
+sauna-planner: It is a small Python 3 module with a command line tool, written
+sauna-planner: with the standard library only. The rules are conservative sauna
+sauna-planner: conventions, not medical advice.
+sauna-planner:
+sauna-planner:
+sauna-planner:

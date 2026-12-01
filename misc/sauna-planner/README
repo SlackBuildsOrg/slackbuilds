@@ -1,0 +1,21 @@
+sauna-planner turns the kind of sauna (Finnish dry, Finnish with
+steam, Russian banya, steam room or infrared), its temperature, the
+bather's experience and the time available into a round-by-round
+plan: number of rounds, minutes per round, breaks, a final cool-down
+and how much water to drink.
+
+It is a small Python 3 module with a command line tool, written with
+the standard library only. The rules are conservative sauna
+conventions and are written out in the documentation; they are a
+planning aid, not medical advice.
+
+Example:
+
+    sauna-planner --type dry --temp 175 --unit f --level regular \
+      --total 90 --ladder
+
+Run "sauna-planner --help" for all options. The module can also be
+used from Python: "from sauna_planner import plan".
+
+To run the bundled test suite while building, pass TESTS=yes to the
+SlackBuild.

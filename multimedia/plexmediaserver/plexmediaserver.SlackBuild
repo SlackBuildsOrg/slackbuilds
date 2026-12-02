@@ -123,6 +123,8 @@ strip --strip-unneeded \
       $PKG/usr/lib/$PRGNAM/lib/*.so* \
       $PKG/usr/lib/$PRGNAM/Resources/Python/lib/python*/site-packages/*/*.so \
       2>/dev/null || true
+find $PKG/lib/$PRGNAM -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
+  | cut -f 1 -d : | xargs chmod 0755 2> /dev/null || true
 
 DESKTOP=usr/share/applications/$PRGNAM.desktop
 install -D -m0644 $DESKTOP $PKG/$DESKTOP

@@ -1,0 +1,12 @@
+            |-----handy-ruler------------------------------------------------------|
+tessera-grid: tessera-grid (cellular automaton simulator)
+tessera-grid:
+tessera-grid: Tessera Grid is a native Rust and egui cellular automaton simulator.
+tessera-grid: It provides interactive simulation, a pattern gallery, and a
+tessera-grid: headless command-line interface.
+tessera-grid:
+tessera-grid: Homepage: https://github.com/James-HoneyBadger/TesseraGrid
+tessera-grid:
+tessera-grid:
+tessera-grid:
+tessera-grid:

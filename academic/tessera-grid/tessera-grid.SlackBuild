@@ -43,6 +43,9 @@ find . ! -type l    -a \( \
 
 cd tessera-grid-rs
   tar xf "$CWD/$PRGNAM-$VERSION-vendor.tar.xz" --no-same-owner
+  find . ! -type l    -a \( \
+    \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+    \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
   export CARGO_HOME="$PWD/.cargo-home"
   export CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2}
   cargo build --release --locked --offline

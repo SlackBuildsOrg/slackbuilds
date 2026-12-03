@@ -1,0 +1,77 @@
+#!/bin/bash
+# Slackware build script for socialmediascraper-mcp.
+# Copyright 2026 SocialMediaScraper contributors. MIT; see LICENSE.
+# AI-assisted original package glue; no human certification is claimed.
+
+cd "$(dirname "$0")" ; CWD=$(pwd)
+PRGNAM=socialmediascraper-mcp
+VERSION=${VERSION:-0.1.1}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+ARCH=x86_64
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+set -e
+[ "$VERSION" = 0.1.1 ] || { echo "Only fixed source0.1.1 supported" >&2; exit 1; }
+[ "$(uname -m)" = x86_64 ] || { echo "This build targets x86_64" >&2; exit 1; }
+node -e 'if(Number(process.versions.node.split(".")[0])<20)process.exit(1)'
+# Source resources are fetched by the caller, not during this build.
+(cd "$CWD" ; sha256sum -c sources.sha256)
+rm -rf "$PKG"
+mkdir -p "$TMP" "$PKG" "$OUTPUT"
+work=$(mktemp -d "$TMP/$PRGNAM.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+mkdir -p "$work/source" "$work/npm-cache"
+tar xzf "$CWD/$PRGNAM-$VERSION.tgz" -C "$work/source"
+cd "$work/source/package"
+cp "$CWD/npm-shrinkwrap.json" npm-shrinkwrap.json
+cp npm-shrinkwrap.json package-lock.json
+touch "$work/npm-userconfig" "$work/npm-globalconfig"
+export NPM_CONFIG_USERCONFIG="$work/npm-userconfig"
+export NPM_CONFIG_GLOBALCONFIG="$work/npm-globalconfig"
+export NPM_CONFIG_CACHE="$work/npm-cache"
+export NODE_AUTH_TOKEN= NPM_TOKEN=
+npm cache add --offline --ignore-scripts "$CWD/core-2.4.0.tgz"
+npm cache add --offline --ignore-scripts "$CWD/server-2.4.0.tgz"
+npm cache add --offline --ignore-scripts "$CWD/ajv-8.20.0.tgz"
+npm cache add --offline --ignore-scripts "$CWD/fast-deep-equal-3.1.3.tgz"
+npm cache add --offline --ignore-scripts "$CWD/fast-uri-3.1.9.tgz"
+npm cache add --offline --ignore-scripts "$CWD/json-schema-traverse-1.0.0.tgz"
+npm cache add --offline --ignore-scripts "$CWD/require-from-string-2.0.2.tgz"
+npm cache add --offline --ignore-scripts "$CWD/zod-4.6.7.tgz"
+npm ci --offline --omit=dev --ignore-scripts --no-audit --no-fund
+cmp npm-shrinkwrap.json package-lock.json
+cmp npm-shrinkwrap.json "$CWD/npm-shrinkwrap.json"
+mkdir -p "$PKG/usr/lib64/$PRGNAM" "$PKG/usr/bin"
+cp -a src catalog node_modules "$PKG/usr/lib64/$PRGNAM/"
+for name in LICENSE README.md PRIVACY.md PUBLICATION_STATUS.md SECURITY.md PROVENANCE.json package.json npm-shrinkwrap.json package-lock.json; do
+  cp "$name" "$PKG/usr/lib64/$PRGNAM/"
+done
+mkdir -p "$PKG/usr/share/$PRGNAM"
+cp "$CWD/smoke.cjs" "$PKG/usr/share/$PRGNAM/"
+cat > "$PKG/usr/bin/$PRGNAM" <<'WRAPPER'
+#!/bin/sh
+exec /usr/bin/node /usr/lib64/socialmediascraper-mcp/src/cli.js "$@"
+WRAPPER
+cat > "$PKG/usr/bin/$PRGNAM-check" <<'WRAPPER'
+#!/bin/sh
+export SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS=false
+export SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD=0
+exec /usr/bin/node /usr/share/socialmediascraper-mcp/smoke.cjs /usr/bin/socialmediascraper-mcp
+WRAPPER
+chmod 755 "$PKG/usr/bin/$PRGNAM" "$PKG/usr/bin/$PRGNAM-check"
+find "$PKG/usr/lib64/$PRGNAM" -type d -exec chmod 755 {} +
+find "$PKG/usr/lib64/$PRGNAM" -type f -exec chmod 644 {} +
+mkdir -p "$PKG/usr/doc/$PRGNAM-$VERSION"
+cp "$CWD/README" "$CWD/LICENSE" "$CWD/$PRGNAM.SlackBuild" "$PKG/usr/doc/$PRGNAM-$VERSION/"
+chown -R root:root "$PKG"
+mkdir -p "$PKG/install"
+cat "$CWD/slack-desc" > "$PKG/install/slack-desc"
+cd "$PKG"
+/sbin/makepkg -l y -c n "$OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"

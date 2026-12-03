@@ -1,0 +1,30 @@
+PRGNAM="socialmediascraper-mcp"
+VERSION="0.1.1"
+HOMEPAGE="https://socialmediascraper.org/"
+DOWNLOAD="UNSUPPORTED"
+MD5SUM=""
+DOWNLOAD_x86_64="https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz \
+  https://raw.githubusercontent.com/aistudio12/socialmediascraper-mcp-node/bd8a209862a32f5e713006b0451aa5ee10a4c816/examples/homebrew/npm-shrinkwrap.json \
+  https://raw.githubusercontent.com/aistudio12/socialmediascraper-mcp-node/bd8a209862a32f5e713006b0451aa5ee10a4c816/examples/homebrew/smoke.cjs \
+  https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.4.0.tgz \
+  https://registry.npmjs.org/@modelcontextprotocol/server/-/server-2.4.0.tgz \
+  https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz \
+  https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz \
+  https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz \
+  https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz \
+  https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz \
+  https://registry.npmjs.org/zod/-/zod-4.6.7.tgz"
+MD5SUM_x86_64="577da4e46c8aa35a3866c9f70b0472a8 \
+  8147a3f0a8d1de8ddc41cf537b787980 \
+  d1e24d6ca473a16f931c7aff9ab2e0a0 \
+  ec7218026e2496652b783c7a4615ddc9 \
+  6ffc03c8e479548b3f27a284967aaf09 \
+  cbff484acc116050e02a5fa79f3520ae \
+  3eb7d86abccbf3ebe982f49c602d3a3b \
+  385681beff71c215d4ef8cfccec41d1e \
+  43285d29d54e81532440dc7482abf5b3 \
+  e9d1c952d6ae6a5eefc4ecc7f2a97f1a \
+  a64d613a1a2dd8d536e021422b4f788b"
+REQUIRES="nodejs24-bin"
+MAINTAINER="shisan12323"
+EMAIL="rhua4070@gmail.com"

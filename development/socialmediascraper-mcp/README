@@ -1,0 +1,42 @@
+socialmediascraper-mcp (Node stdio request-planning adapter)
+
+Original MIT adapter for local discovery, inspection and preview of a
+dated 197-operation social-data OpenAPI catalog. Archive0.1.1 /
+serverInfo0.1.0. This is a stdin/stdout MCP server, not a hosted
+endpoint or new SDK. Website: https://socialmediascraper.org/ Docs:
+https://socialmediascraper.org/docs/
+
+Install nodejs24-bin first (it conflicts with other nodejs versions).
+Fetch every .info source to this directory, then run the SlackBuild and
+installpkg the resulting package. Dependency installation is integrity-
+locked, offline, production-only and lifecycle-scripts disabled.
+Original shrinkwrap is preserved with a byte-identical package-lock
+compatibility name. Build/source downloads require network; this is not
+a kernel sandbox.
+
+Run socialmediascraper-mcp-check for the original18 stdio assertions
+using synthetic inputs; default paid execution is forced off. The
+historical HOMEBREW marker is retained from that original test; no
+Homebrew is used. Configure an MCP client to execute
+/usr/bin/socialmediascraper-mcp. Its four tools are search_operations,
+inspect_operation, preview_request and execute_request. GUI-host
+configuration has not been tested.
+
+Synthetic search input: {"query":"instagram profile","limit":3}. Inspect
+a returned operation before constructing required preview fields.
+Preview output is request metadata, not a live provider response. Full
+20-scenario guides:
+https://github.com/aistudio12/socialmediascraper-mcp/ (use
+docs/skills/index.md at commit724ae6103d7f12b5212e3e60ad5399f2b64fd36e).
+
+Free MIT software does not include paid data. Real execution needs the
+operator's separate account/key, prepayment, explicit opt-in, price
+review and positive process budget. A process budget is not an account
+billing cap. Verify current provider schemas/prices before enabling data
+requests. No key, credits or live response is bundled. No
+provider/model/paid calls were used in preparation. AI-assisted
+packaging/testing is disclosed. Unsupported host/version, modified
+resources, missing Node, changed lock or offline-cache misses fail. The
+package does not change shell profiles. Current Slackware15.0 native
+build/install/runtime verification is pending; source publication, test
+completion and upstream acceptance are separate.

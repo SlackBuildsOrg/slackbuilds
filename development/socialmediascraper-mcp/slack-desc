@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+                      |-----handy-ruler------------------------------------------------------|
+socialmediascraper-mcp: socialmediascraper-mcp (Node stdio request planner)
+socialmediascraper-mcp:
+socialmediascraper-mcp: Local discovery, inspection and preview of social-data API requests.
+socialmediascraper-mcp: Dated197-operation catalog; original4 MCP tools over stdin/stdout.
+socialmediascraper-mcp: Free MIT client; separately paid data execution is default-off.
+socialmediascraper-mcp: Requires Node; no API key is required for local planning.
+socialmediascraper-mcp: Integrity-locked production dependencies; no lifecycle scripts.
+socialmediascraper-mcp: No provider/model/paid calls in the supplied synthetic tests.
+socialmediascraper-mcp: https://socialmediascraper.org/
+socialmediascraper-mcp:
+socialmediascraper-mcp:

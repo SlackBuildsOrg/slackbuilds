@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+            |-----handy-ruler------------------------------------------------------|
+tvmount-size: tvmount-size (TV panel size and VESA-plate fit arithmetic)
+tvmount-size:
+tvmount-size: A small command-line calculator that turns a TV diagonal and aspect
+tvmount-size: ratio into panel width and height, and checks whether a VESA-style
+tvmount-size: plate of a size you supply still leaves a stated edge margin.
+tvmount-size: Planning arithmetic only; not a quote and not engineering advice.
+tvmount-size:
+tvmount-size: Homepage: https://santaclaritatvmounting.com/
+tvmount-size:
+tvmount-size:
+tvmount-size:

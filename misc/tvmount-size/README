@@ -1,0 +1,12 @@
+tvmount-size (TV panel size and VESA-plate fit arithmetic)
+
+A small command-line calculator that turns a TV diagonal and aspect
+ratio into panel width and height, and checks whether a VESA-style
+plate of a size you supply still leaves a stated edge margin.
+Planning arithmetic only; not a quote and not engineering advice.
+
+Homepage: https://santaclaritatvmounting.com/
+
+This script has no optional dependencies beyond POSIX sh and awk,
+which are part of a normal Slackware install. There is nothing to
+compile. "make check" runs the bundled tests during the SlackBuild.

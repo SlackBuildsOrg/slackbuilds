@@ -1,0 +1,93 @@
+#!/bin/bash
+# Slackware build script for the standalone z80asm by Bas Wijnen.
+# SPDX-License-Identifier: 0BSD
+# Written by ChatGPT.
+# Maintained by Arvon Griffiths <sbo@1337mail.net>.
+
+# Permission to use, copy, modify, and/or distribute this software for any
+# purpose with or without fee is hereby granted.
+#
+# THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+# WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+# ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+# WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+# ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+# OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+set -e
+umask 022
+cd -- "$(dirname -- "$0")"
+CWD=$(pwd)
+
+PRGNAM=z80asm
+VERSION=1.8
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-txz}
+TMP=${TMP:-/tmp/SBo}
+OUTPUT=${OUTPUT:-/tmp}
+
+if [ -z "$ARCH" ]; then
+  case "$(uname -m)" in
+    i?86) ARCH=i586 ;;
+    arm*) ARCH=arm ;;
+    *) ARCH=$(uname -m) ;;
+  esac
+fi
+
+PKGNAME="$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+if [ -n "$PRINT_PACKAGE_NAME" ]; then
+  printf '%s\n' "$PKGNAME"
+  exit 0
+fi
+
+case "$ARCH" in
+  i586) SLKCFLAGS="-O2 -march=i586 -mtune=i686" ;;
+  i686) SLKCFLAGS="-O2 -march=i686" ;;
+  x86_64|aarch64) SLKCFLAGS="-O2 -fPIC" ;;
+  *) SLKCFLAGS="-O2" ;;
+esac
+
+SOURCE="$CWD/$PRGNAM-$VERSION.tar.gz"
+SHA256=67fba9940582cddfa70113235818fb52d81e5be3db483dfb0816acb330515f64
+
+if [ "$(id -u)" -ne 0 ]; then
+  printf '%s\n' 'Run this SlackBuild as root or under fakeroot.' >&2
+  exit 1
+fi
+if [ ! -r "$SOURCE" ]; then
+  printf 'Missing source archive: %s\n' "$SOURCE" >&2
+  exit 1
+fi
+printf '%s  %s\n' "$SHA256" "$SOURCE" | sha256sum -c -
+
+mkdir -p -- "$TMP" "$OUTPUT"
+TMP=$(cd -- "$TMP" && pwd)
+OUTPUT=$(cd -- "$OUTPUT" && pwd)
+WORK=$(mktemp -d "$TMP/$PRGNAM.XXXXXXXX")
+trap 'rm -rf -- "$WORK"' EXIT
+PKG="$WORK/package-$PRGNAM"
+
+tar -xzf "$SOURCE" --no-same-owner -C "$WORK"
+cd "$WORK/$PRGNAM-$VERSION"
+
+# Keep the bundled getopt headers and the upstream C dialect.
+make CFLAGS="$SLKCFLAGS -ansi -Ignulib"
+./z80asm --version
+
+install -Dm755 z80asm "$PKG/usr/bin/z80asm"
+strip --strip-unneeded "$PKG/usr/bin/z80asm"
+install -Dm644 z80asm.1 "$PKG/usr/man/man1/z80asm.1"
+gzip -9n "$PKG/usr/man/man1/z80asm.1"
+
+install -d "$PKG/usr/share/$PRGNAM/headers" "$PKG/usr/doc/$PRGNAM-$VERSION/examples" "$PKG/install"
+install -m644 headers/*.asm "$PKG/usr/share/$PRGNAM/headers/"
+install -m644 COPYING GPL3 ChangeLog "$CWD/$PRGNAM.SlackBuild" "$PKG/usr/doc/$PRGNAM-$VERSION/"
+install -m644 examples/*.asm "$PKG/usr/doc/$PRGNAM-$VERSION/examples/"
+
+cat "$CWD/slack-desc" > "$PKG/install/slack-desc"
+
+chown -R root:root "$PKG"
+cd "$PKG"
+/sbin/makepkg -l y -c n "$OUTPUT/$PKGNAME"

@@ -1,0 +1,43 @@
+ReHoMM4: Heroes of Might and Magic IV, native
+
+Native port of Heroes of Might and Magic IV (including both expansions)
+for macOS, iOS, iPadOS, Android (including Android TV), Windows, Linux,
+Steam Deck, Nintendo Switch and Switch 2, and in a web browser.
+ Runs directly on hardware—no Wine, emulators, or VMs.
+
+Install
+
+Two steps: install the app for your device (below),
+ then open it and let it install the game
+files from your GOG copy 
+
+An x86-64 or 64-bit ARM (arm64) PC with glibc 2.36 or later 
+(Debian 12, Ubuntu 22.10, Fedora 37,SteamOS 3 and newer), 
+Vulkan graphics drivers, X11 or Wayland (through Xwayland).
+ On ARM, take
+`…-linux-arm64.tar.gz` instead of `…-linux-x86_64.tar.gz` below.
+
+1. Unpack the archive where the game should live, 
+for example `~/Games`:
+   ```sh
+   mkdir -p ~/Games
+tar -xzf ~/Downloads/reHoMM4-v<version>-linux-x86_64.tar.gz -C ~/Games
+   ```
+2. Start it:
+   ```sh
+   ~/Games/ReHoMM4/ReHoMM4
+   ```
+3. Optional: add it to the desktop's application menu:
+   ```sh
+   ~/Games/ReHoMM4/install-desktop-entry.sh
+   ```
+
+**Update:** unpack the new archive over the old folder. 
+1. Saves and settings are in
+`~/.local/share/ReHoMM4`, not in this folder.
+
+2. The installer files after installing
+The installer (`setup_….exe` and its `.bin`, about 1 GB) 
+is needed only once. 
+3. Heroes of Might and Magic is a trademark of Ubisoft.
+ This is a fan project, unaffiliated with Ubisoft or GOG.

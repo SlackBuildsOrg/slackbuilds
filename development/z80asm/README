@@ -1,0 +1,7 @@
+z80asm is a cross-assembler for the Zilog Z80. It produces raw binaries
+and supports macros, conditional assembly, include files, listings, and
+label output. The package includes MSX BIOS assembly headers and example
+sources.
+
+This is the standalone assembler by Bas Wijnen. The Z88DK assembler
+uses a different command line and assembly dialect.

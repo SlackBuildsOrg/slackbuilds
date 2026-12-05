@@ -1,0 +1,13 @@
+# The ruler marks the description width. Keep exactly 11 z80asm lines.
+      |-----handy-ruler------------------------------------------------------|
+z80asm: z80asm (assembler for the Zilog Z80)
+z80asm:
+z80asm: z80asm is a cross-assembler that produces raw binaries from Z80
+z80asm: assembly. It supports macros, conditional assembly, include
+z80asm: files, listings, and label output.
+z80asm:
+z80asm: Homepage: https://savannah.nongnu.org/projects/z80asm/
+z80asm:
+z80asm:
+z80asm:
+z80asm:

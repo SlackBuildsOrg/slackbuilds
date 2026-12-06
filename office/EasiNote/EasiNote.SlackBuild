@@ -1,0 +1,247 @@
+#!/bin/bash
+
+# Slackware build script for easinote
+
+# Copyright 2026 Zalois Zhu <zalois@126.com>
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+#  THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED
+#  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO
+#  EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+#  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+#  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+#  OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+#  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+#  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+#  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+cd $(dirname $0) ; CWD=$(pwd)
+
+PRGNAM=EasiNote
+VERSION=${VERSION:-5.2.2.4.14304}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+if [ -z "$ARCH" ]; then
+  case "$( uname -m )" in
+    i?86) ARCH=i586 ;;
+    arm*) ARCH=arm ;;
+       *) ARCH=$( uname -m ) ;;
+  esac
+fi
+
+# If the variable PRINT_PACKAGE_NAME is set, then this script will report what
+# the name of the created package would be, and then exit. This information
+# could be useful to other scripts.
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+if [ "$ARCH" = "i586" ]; then
+  SLKCFLAGS="-O2 -march=i586 -mtune=i686"
+  LIBDIRSUFFIX=""
+elif [ "$ARCH" = "i686" ]; then
+  SLKCFLAGS="-O2 -march=i686 -mtune=i686"
+  LIBDIRSUFFIX=""
+elif [ "$ARCH" = "x86_64" ]; then
+  SLKCFLAGS="-O2 -fPIC"
+  LIBDIRSUFFIX="64"
+elif [ "$ARCH" = "aarch64" ]; then
+  SLKCFLAGS="-O2 -fPIC"
+  LIBDIRSUFFIX="64"
+else
+  SLKCFLAGS="-O2"
+  LIBDIRSUFFIX=""
+fi
+
+set -e
+
+rm -rf $PKG
+mkdir -p $TMP $PKG $OUTPUT
+cd $TMP
+rm -rf $PRGNAM-$VERSION
+mkdir -p $PRGNAM-$VERSION
+cd $PRGNAM-$VERSION
+
+# Locate and verify the source .deb.
+DEB_FILE=$(ls $CWD/EasiNote_Kylin_amd64_${VERSION}*.deb 2>/dev/null | head -n 1)
+if [ -z "$DEB_FILE" ]; then
+  echo "Error: Could not find EasiNote_Kylin_amd64_${VERSION}*.deb in $CWD"
+  exit 1
+fi
+
+# Unpack the .deb container.
+rm -f data.tar.* control.tar.* debian-binary
+ar x "$DEB_FILE"
+
+# Extract data.tar.* into $PKG.
+DATA_FILE=$(ls data.tar.* 2>/dev/null | head -n 1)
+case "$DATA_FILE" in
+  *.xz)  tar -xJf "$DATA_FILE" -C $PKG ;;
+  *.gz)  tar -xzf "$DATA_FILE" -C $PKG ;;
+  *.zst) tar --zstd -xf "$DATA_FILE" -C $PKG ;;
+  *)     tar -xf "$DATA_FILE" -C $PKG ;;
+esac
+
+rm -rf $PKG/DEBIAN
+
+APP_DIR="$PKG/opt/apps/com.seewo.easinote5"
+
+# Optionally merge a separate udi-server .deb if one is provided in $CWD.
+UDI_DEB=$(ls $CWD/*udi*.deb 2>/dev/null | head -n 1)
+if [ -n "$UDI_DEB" ]; then
+    echo "Found udi-server deb: $UDI_DEB"
+    UDI_TMP=$(mktemp -d /tmp/easinote_udi_XXXXXX)
+    (
+        cd "$UDI_TMP"
+        ar x "$UDI_DEB"
+        UDI_DATA=$(ls data.tar.* 2>/dev/null | head -n 1)
+        if [ -n "$UDI_DATA" ]; then
+            case "$UDI_DATA" in
+                *.xz)  tar -xJf "$UDI_DATA" -C "$PKG" ;;
+                *.gz)  tar -xzf "$UDI_DATA" -C "$PKG" ;;
+                *.zst) tar --zstd -xf "$UDI_DATA" -C "$PKG" ;;
+                *)     tar -xf "$UDI_DATA" -C "$PKG" ;;
+            esac
+            echo "udi-server merged into package."
+        fi
+    )
+    rm -rf "$UDI_TMP"
+else
+    echo "Note: no udi-server deb found. UDI-dependent features will be degraded."
+fi
+
+# Remove the alfred component entirely (eliminates the root privilege dependency).
+if [ -d "$APP_DIR/files/alfred" ]; then
+    echo "Removing alfred component..."
+    rm -rf "$APP_DIR/files/alfred"
+fi
+find "$PKG" -name "*alfred*" -exec rm -rf {} + 2>/dev/null || true
+find "$PKG" -name "postinst" -exec rm -f {} + 2>/dev/null || true
+
+
+# FHS integration and icon installation.
+if [ -f "$APP_DIR/entries/applications/com.seewo.easinote5.desktop" ]; then
+  mkdir -p $PKG/usr/share/applications
+  cp "$APP_DIR/entries/applications/com.seewo.easinote5.desktop" \
+     "$PKG/usr/share/applications/easinote.desktop"
+
+  DESKTOP_FILE="$PKG/usr/share/applications/easinote.desktop"
+  sed -i 's|^Name=.*|Name=EasiNote 5|' "$DESKTOP_FILE"
+  sed -i 's|^Icon=.*|Icon=easinote|' "$DESKTOP_FILE"
+  sed -i 's|^Exec=.*|Exec=/usr/bin/easinote %F|' "$DESKTOP_FILE"
+
+  if grep -q '^Categories=' "$DESKTOP_FILE"; then
+    grep -q '^Categories=.*Education' "$DESKTOP_FILE" || \
+      sed -i '/^Categories=/ s/;*$/;Education;/' "$DESKTOP_FILE"
+  else
+    echo 'Categories=Education;' >> "$DESKTOP_FILE"
+  fi
+fi
+
+if [ -f "$APP_DIR/files/icons/1024x1024.png" ]; then
+  mkdir -p $PKG/usr/share/icons/hicolor/1024x1024/apps
+  cp "$APP_DIR/files/icons/1024x1024.png" "$PKG/usr/share/icons/hicolor/1024x1024/apps/easinote.png"
+fi
+if [ -f "$APP_DIR/files/icons/256x256.png" ]; then
+  mkdir -p $PKG/usr/share/icons/hicolor/256x256/apps
+  cp "$APP_DIR/files/icons/256x256.png" "$PKG/usr/share/icons/hicolor/256x256/apps/easinote.png"
+fi
+
+mkdir -p $PKG/usr/bin
+cat << 'EOF' > "$PKG/usr/bin/lsb_release"
+#!/bin/sh
+echo "Distributor ID: Slackware"
+echo "Description: Slackware 15.0"
+echo "Release: 15.0"
+echo "Codename: current"
+EOF
+chmod 755 "$PKG/usr/bin/lsb_release"
+
+chmod 755 "$APP_DIR/files/com.seewo.easinote5.sh"
+
+ln -sf /opt/apps/com.seewo.easinote5/files/com.seewo.easinote5.sh "$PKG/usr/bin/easinote"
+
+rm -rf "$APP_DIR/entries"
+
+# Strip binaries and libraries.
+find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
+  | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true
+# ELF binaries/libraries must be executable (per sbopkglint).
+# Reuse the ELF-detection pipeline to handle every bundled ELF object.
+find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
+  | cut -f 1 -d : | xargs chmod +x
+# clean rpath
+if command -v patchelf >/dev/null 2>&1; then
+  echo "Fixing insecure build-host rpaths..."
+  find "$PKG" -type f -print0 | xargs -0 file 2>/dev/null \
+    | grep ELF | cut -d: -f1 \
+    | while IFS= read -r f; do
+        rp=$(patchelf --print-rpath "$f" 2>/dev/null) || continue
+        [ -n "$rp" ] || continue
+        case "$rp" in
+          *tmp*|*/mnt/*|*/home/*|*/sdc/*)
+            echo "  rpath fix: $f"
+            echo "    old: $rp"
+            patchelf --set-rpath '$ORIGIN' "$f"
+            ;;
+        esac
+      done
+else
+  echo "WARNING: patchelf not installed, insecure rpath remains."
+fi
+# Normalize permissions.
+cd $PKG
+if [ "$PWD" != "$PKG" ]; then
+    echo "FATAL ERROR: Attempted to modify permissions outside of $PKG."
+    exit 1
+fi
+
+chown -R root:root .
+find -L . \
+  \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
+  -o -perm 511 \) -exec chmod 755 {} \; -o \
+  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
+  -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
+
+chmod 755 "$APP_DIR/files/EasiNote5"
+chmod 755 "$APP_DIR/files/com.seewo.easinote5.sh"
+chmod 755 "$PKG/usr/bin/easinote"
+if [ -d "$APP_DIR/files/tciefivar" ]; then
+  chmod -R 755 "$APP_DIR/files/tciefivar"
+fi
+find "$APP_DIR" -name "*.so*" -exec chmod 755 {} \;
+find "$APP_DIR/files/resources/app" -name "*.node" -exec chmod 755 {} \; 2>/dev/null || true
+
+if [ -f "$APP_DIR/files/chrome-sandbox" ]; then
+  chown root:root "$APP_DIR/files/chrome-sandbox"
+  chmod 4755 "$APP_DIR/files/chrome-sandbox"
+fi
+
+mkdir -p "$APP_DIR/files/resources/.appData"
+touch "$APP_DIR/files/resources/.appData/.register-v2"
+
+# Documentation.
+mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
+cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+
+mkdir -p $PKG/install
+cat $CWD/slack-desc > $PKG/install/slack-desc
+cat $CWD/doinst.sh > $PKG/install/doinst.sh
+chmod 755 $PKG/install/doinst.sh
+
+cd $PKG
+/sbin/makepkg -l y -c n $OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE

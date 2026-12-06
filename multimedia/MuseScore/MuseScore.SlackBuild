@@ -27,11 +27,10 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=MuseScore
-VERSION=${VERSION:-4.7.3}
-BUILD=${BUILD:-3}
+VERSION=${VERSION:-4.7.8}
+BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
-QT=${QT:-6.9.3}
 
 if [ -z "$ARCH" ]; then
   case "$( uname -m )" in
@@ -80,25 +79,30 @@ find -L . \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \+
 
-# We need a bunch of dependencies...
-(
-    mkdir -p b/_deps
-    cd b/_deps
-    tar xf $CWD/mnx-aedba3a3740ffbb6ae9befa2ef0bb3e0226e5f7c.tar.gz
-    mv mnx-aedba3a3740ffbb6ae9befa2ef0bb3e0226e5f7c mnx_w3c-src
+# Native PipeWire driver: build fix for PipeWire < 0.3.49 (Slackware 15.0
+# ships 0.3.44) and make it the default when a PipeWire server is running.
+# The ALSA driver freezes the GUI when ALSA "default" goes through pipewire-alsa.
+patch -p1 < $CWD/MuseScore-pipewire.patch
 
-    tar xf $CWD/json-schema-validator-fb270d5a7dc570f60db50e2d5bced90ead7ba362.tar.gz
-    mv json-schema-validator-fb270d5a7dc570f60db50e2d5bced90ead7ba362 json_schema_validator-src
+# The "musescore" alias symlinks are created by install(CODE) at absolute
+# paths, ignoring DESTDIR: as root this writes into the live /opt/MuseScore.
+# Make them DESTDIR-aware and relative.
+sed -i 's|\\"${CMAKE_INSTALL_PREFIX}/bin/mscore${MUSE_APP_INSTALL_SUFFIX}\\" \\"${CMAKE_INSTALL_PREFIX}/|\\"mscore${MUSE_APP_INSTALL_SUFFIX}\\" \\"\\$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/|' \
+  src/app/CMakeLists.txt
+sed -i 's|\\"${CMAKE_INSTALL_PREFIX}/share/man/man1/${MAN_FULL_NAME}\\" \\"${CMAKE_INSTALL_PREFIX}/|\\"${MAN_FULL_NAME}\\" \\"\\$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/|' \
+  buildscripts/packaging/Linux+BSD/SetupAppImagePackaging.cmake
 
-    tar xf $CWD/json-e08b3cab6895835bc2e1f19079849bfc2422d0b6.tar.gz
-    mv json-e08b3cab6895835bc2e1f19079849bfc2422d0b6 nlohmann_json-src
-
-    tar xf $CWD/mnxdom-e7c947bf768caccf315426dcae0dfac02caf738b.tar.gz
-    mv mnxdom-e7c947bf768caccf315426dcae0dfac02caf738b mnxdom-src
-    cd mnxdom-src/docs
-    tar xf $CWD/doxygen-awesome-css-d52eafe3e9303399fda15661f3d7bb8fe3d7eabc.tar.gz
-    mv doxygen-awesome-css-d52eafe3e9303399fda15661f3d7bb8fe3d7eabc doxygen-awesome-css
-)
+# Third-party sources normally fetched by CMake at configure time.
+# Unpack them locally and point FetchContent at them, so that nothing
+# is downloaded during the build.
+MNXDOM=488aa8757ec602c20ff8cf599a2c6857339d8e93
+JSONSV=40af3ec39670e768fc3f01f935140af311d71024
+NLJSON=3.12.0
+DEPS=$TMP/$PRGNAM-$VERSION/_offline_deps
+mkdir -p $DEPS
+tar xf $CWD/mnxdom-$MNXDOM.tar.gz -C $DEPS
+tar xf $CWD/json-schema-validator-$JSONSV.tar.gz -C $DEPS
+tar xf $CWD/json-$NLJSON.tar.gz -C $DEPS
 
 export Qt6Test_DIR=/opt/MuseScore-Libraries/lib/cmake/Qt6Test
 /opt/cmake-opt/bin/cmake -S . -B b \
@@ -111,7 +115,13 @@ export Qt6Test_DIR=/opt/MuseScore-Libraries/lib/cmake/Qt6Test
     -DCMAKE_MODULE_LINKER_FLAGS_RELEASE="-pthread" \
     -DQT_QMAKE_EXECUTABLE=/opt/MuseScore-Libraries/bin/qmake \
     -DMUE_COMPILE_USE_SYSTEM_HARFBUZZ=ON \
-    -DFETCHCONTENT_FULLY_DISCONNECTED=ON
+    -DMUE_DOWNLOAD_SOUNDFONT=OFF \
+    -DMUSE_ENABLE_UNIT_TESTS=OFF \
+    -DMUSE_MODULE_AUDIO_PIPEWIRE=ON \
+    -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
+    -DFETCHCONTENT_SOURCE_DIR_MNXDOM=$DEPS/mnxdom-$MNXDOM \
+    -DFETCHCONTENT_SOURCE_DIR_JSON_SCHEMA_VALIDATOR=$DEPS/json-schema-validator-$JSONSV \
+    -DFETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON=$DEPS/json-$NLJSON
 
 /opt/cmake-opt/bin/cmake --build b
 cd b
@@ -137,7 +147,8 @@ rm -rf $PKG/opt/MuseScore/share/applications
 
 mkdir -p $PKG/usr/man/man1
 mv $PKG/opt/MuseScore/share/man/man1/mscore.1.gz $PKG/usr/man/man1/
-find $PKG/usr/man -type f -exec gzip -9 {} \;
+find $PKG/usr/man -type f -name "*.[0-9]" -exec gzip -9 {} \;
+ln -sf mscore.1.gz $PKG/usr/man/man1/musescore.1.gz
 rm -rf $PKG/opt/MuseScore/share/man
 
 mv $PKG/opt/MuseScore/share/metainfo $PKG/usr/share/

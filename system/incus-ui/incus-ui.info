@@ -1,12 +1,12 @@
 PRGNAM="incus-ui"
-VERSION="20260706_64d46e71"
+VERSION="20261124_7e414048"
 HOMEPAGE="https://github.com/zabbly/incus-ui-canonical/"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://sourceforge.net/projects/slackbuildsdirectlinks/files/incus/incus-ui-canonical-20260706_64d46e71.tar.lz \
-                 https://sourceforge.net/projects/slackbuildsdirectlinks/files/incus-ui-canonical-20260706_64d46e71-NM.tar.lz"
-MD5SUM_x86_64="4d94152c3d37ccbf894fc417ce746528 \
-               fed0fe9361f8a560b61284de27e57cc7"
+DOWNLOAD_x86_64="https://sourceforge.net/projects/slackbuildsdirectlinks/files/incus/incus-ui-canonical-20261124_7e414048.tar.lz \
+                 https://sourceforge.net/projects/slackbuildsdirectlinks/files/incus-ui-canonical-20261124_7e414048-NM.tar.lz"
+MD5SUM_x86_64="82e94a32ca24293394fc7878f177349d \
+               d5984501de2f66bdbdb8a37ad2cf4960"
 REQUIRES="yarn"
 MAINTAINER="Christoph Willing"
 EMAIL="chris.willing@linux.com"

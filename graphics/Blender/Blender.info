@@ -1,12 +1,12 @@
 PRGNAM="Blender"
-VERSION="5.2.2"
+VERSION="5.3.0"
 HOMEPAGE="https://blender.org"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://download.blender.org/source/blender-5.2.2.tar.xz \
-        https://sourceforge.net/projects/slackbuildsdirectlinks/files/Blender/blender-5.2.2-libs.tar.lz"
-MD5SUM_x86_64="8fcb442090c29a4f12652dcd9d6ae1f8 \
-        1deca7c7479144a67d7968bc21af954d"
+DOWNLOAD_x86_64="https://download.blender.org/source/blender-5.3.0.tar.xz \
+        https://sourceforge.net/projects/slackbuildsdirectlinks/files/Blender/blender-5.3.0-libs.tar.lz"
+MD5SUM_x86_64="981f210e8d38a89df03a9def9cbc8ddf \
+        5eac7569a66838e857eecd7a01913f89"
 REQUIRES="gcc14 numactl"
 MAINTAINER="Christoph Willing"
 EMAIL="chris.willing@linux.com"

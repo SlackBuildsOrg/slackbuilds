@@ -1,18 +1,20 @@
 PRGNAM="ollama"
-VERSION="0.40.2"
+VERSION="0.40.20"
 HOMEPAGE="https://github.com/ollama/ollama"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
 DOWNLOAD_x86_64="https://github.com/nlohmann/json/archive/v3.11.3/json-3.11.3.tar.gz \
-                 https://github.com/ggml-org/llama.cpp/archive/b11351/llama.cpp-b11351.tar.gz \
-                 https://github.com/ml-explore/mlx/archive/a59cc23190f1e26fabcba8693607bb4c34b2ac2b/mlx-a59cc23190f1e26fabcba8693607bb4c34b2ac2b.tar.gz \
-                 https://github.com/ml-explore/mlx-c/archive/ebc88f10caa1b625e6b581437a8dea6df8a70085/mlx-c-ebc88f10caa1b625e6b581437a8dea6df8a70085.tar.gz \
-                 https://github.com/ollama/ollama/archive/v0.40.2/ollama-0.40.2.tar.gz"
+                 https://github.com/ggml-org/llama.cpp/archive/b12910/llama.cpp-b12910.tar.gz \
+                 https://github.com/ml-explore/mlx/archive/6a4891e5bc7e26dbe992a552eeffc9f0e397e5e3/mlx-6a4891e5bc7e26dbe992a552eeffc9f0e397e5e3.tar.gz \
+                 https://github.com/ml-explore/mlx-c/archive/a26f2d584a14ec619ae8db9a09be03becd47598a/mlx-c-a26f2d584a14ec619ae8db9a09be03becd47598a.tar.gz \
+                 https://github.com/ml-explore/mlx-c/pull/146.patch \
+                 https://github.com/ollama/ollama/archive/v0.40.20/ollama-0.40.20.tar.gz"
 MD5SUM_x86_64="d603041cbc6051edbaa02ebb82cf0aa9 \
-               a14988769c0a6fc83bcc410326821373 \
-               f532ca1d7b9db747ca665fa189c8b2e7 \
-               19ab2161e03648e39151434640ba14b6 \
-               9adfe99b88aad403c8abe2a61f678c55"
+               ef2c177cffe2bb8bd8ff1dd2ca632394 \
+               695ac365977f46fbaad754da2122d293 \
+               e709219ce6e7a013d563d463d9fdcd9d \
+               8ff73ae4109ad0f3c620a331d7881853 \
+               bfd7051f10872c5cc21eb21015866704"
 REQUIRES="cmake-opt google-go-lang"
 MAINTAINER="Ruoh-Shoei LIN"
 EMAIL="lin.ruohshoei+sbo@gmail.com"

@@ -1,3 +1,1115 @@
+Sat Dec  5 02:19:29 UTC 2026
+academic/ngspice-wave: Updated for version 0.1.4.
+academic/tessera-grid: Added (Cellular-automaton simulator).
+academic/zotero: Updated for version 10.0.10
+audio/mpd: Use gcc14 only on 15.0
+audio/opencore-amr: Aligned with template
+audio/ponymix: Aligned with template
+desktop/TriliumNotes: Updated for version 0.108.0.
+desktop/makc-wallpapers: Updated for version b2ae4c4_20261129
+desktop/xdgmenumaker: Updated for version 2.6.
+development/Catch2: Aligned with template
+development/Kiro: Updated for version 1.6.32.
+development/antigravity-cli: Updated for version 1.5.22
+development/antigravity-ide: Updated for version 2.9.0
+development/antigravity: Updated for version 2.36.0
+development/astyle: Updated for version 3.6.28.
+development/bcpp: Updated for version 20261127.
+development/buf: Updated for version 1.76.0.
+development/crosstool-ng: Aligned with template
+development/dbeaver-ce: Updated for version 26.2.5.2.
+development/electron-bin: Updated for version 45.6.0
+development/erlang-otp: Updated for version 27.3.4.20
+development/gcc14: Align with template
+development/gitnuro: Updated for version 2.2.0
+development/godot: Aligned with template
+development/idea: Updated for version 2026.2.5.1.
+development/julia: Updated for version 1.10.13.
+development/kotlin: Updated for version 2.5.0.
+development/lazygit: Updated for version 0.67.0
+development/mongodb-compass: Updated for version 1.53.4.
+development/nccl: Aligned with template
+development/obsidian: updated for version 1.15.1
+development/open-inventor: Align with template
+development/pnpm: Updated for version 12.24.0.
+development/python3-numpy-legacy: Aligned with template
+development/python3-numpy: Aligned with template
+development/smartgit: Updated for version 26.2.027
+development/sourcegit: Updated for version 2026.25
+development/unittest-cpp: Aligned with template
+development/vscode-bin: Updated for version 1.149.0.
+development/wla-dx: Updated for version 10.8.
+development/xmake: Updated for version 3.1.3.
+development/zizmor: Updated for version 1.33.1.
+games/LucasChess: Updated for version R6.2.4.
+games/PrismLauncher: Updated README.
+games/VASSAL: Updated for version 3.8.4
+games/fheroes2: Updated for version 1.1.18.
+games/larn: Updated for version 26.40.
+games/puzzles: Updated for version 20261129.8291b01.
+games/shattered-pixel-dungeon: Updated for version 4.0.3.
+games/xroar: Updated for version 1.13.1.
+games/zsnes: Updated for version 2.3.10.
+gis/osgEarth: Aligned with template
+git/ci: Update CI dependencies.
+graphics/gifsicle: Updated for version 1.99.
+graphics/opencollada: Aligned with template
+graphics/renderdoc: Updated for version 1.28
+graphics/tesseract: Updated for version 5.5.4
+graphics/vips: Updated for version 8.19.0.
+ham/gridtracker2: Updated for version 2.261130.0.
+haskell/hscolour: Aligned with template
+libraries/SDL3: Updated for version 3.4.22
+libraries/VulkanSceneGraph: Updated for version 1.1.18
+libraries/date: Updated for version 3.0.6.
+libraries/glfw3: Aligned with template
+libraries/libdispatch: Updated for version 6.4.3.
+libraries/libfilezilla: Updated for version 1.18.3.
+libraries/libopenshot-audio: Aligned with template
+libraries/libopenshot: Aligned with template
+libraries/libsidplay2: Aligned with template
+libraries/libxnvctrl: Updated for version 620.73.04.
+libraries/nlohmann_json: ARCH=noarch
+libraries/pcl: Aligned with template
+libraries/plastid: Aligned with template
+libraries/python3-contourpy: Aligned with template
+libraries/zstd-cmake: Removed (Maintainer request).
+misc/boxes: Updated for version 2.3.2
+misc/exploitdb: Updated for version 2026_11_25.
+misc/hoorex: Aligned with template
+misc/ollama: Updated for version 0.40.20.
+multimedia/MuseScore: Updated for version 4.7.8
+multimedia/openshot: Updated script
+multimedia/plexmediaserver: Updated for 1.43.6.11212_fa660d0cd.
+multimedia/qprompt: Aligned with template
+network/AdGuardHome: Updated for version 1.0.1.
+network/brave-browser: Updated for version 1.100.62
+network/brave-origin: Updated for version 1.100.62
+network/dropbox: Updated for version 281.4.5455.
+network/feroxbuster: Updated for version 2.14.0.
+network/filen-desktop-bin: Updated for version 3.0.55
+network/franz: Updated for version 6.12.0.
+network/franz: Updated for version 6.12.1.
+network/gallery-dl: Updated for version 1.32.22
+network/haproxy: Updated for version 3.4.9.
+network/helium-browser: Updated for version 0.22.5.1
+network/i2pd: Updated for version 3.0.0.
+network/katana: Fix typo.
+network/katana: Updated for version 1.9.0.
+network/libdnet: Updated for version 1.18.3.
+network/librewolf: Updated for version 161.0.1_1
+network/linssid: Aligned with template
+network/llhttp: Updated for version 9.5.0.
+network/metasploit-framework-bin: Updated for version 6.5.14.
+network/nbd: Aligned with template
+network/opera: Updated for version 141.0.6089.55
+network/pCloudDrive: Updated for version 2.4.0.
+network/phppgadmin: Updated for version 7.14.9
+network/proxychains: Updated for version 4.18.
+network/radar: Updated for version 1.22.1.
+network/rclone-src: Aligned with template
+network/signal-desktop: Updated for version 8.37.0.
+network/tailscale: Updated for version 1.106.4
+network/teams-for-linux: Updated for version 2.32.1.
+network/telegram: Updated for version 7.5.0.
+network/uTox: Aligned with template
+network/vivaldi: Updated for version 8.3.4191.52.
+network/weechat: Updated for version 4.10.5.
+network/wireshark: Updated for version 5.0.0.
+network/yt-dlp-bin: Updated for version 2026.11.23.
+network/zen-browser: Updated for version 1.25b
+office/ChiPass: Added (Fork of keepassxc).
+office/libgourou: updated for version 0.9
+office/mupdf: Updated for version 1.28.7.
+office/qownnotes: Updated for version 26.12.2.
+perl/perl-Date-Manip: Updated for version 7.01.
+perl/perl-Locale-Codes: Updated for version 3.92
+perl/perl-data-dump: Updated for version 1.28.
+python/python3-bitarray: Updated for version 3.12.5.
+python/python3-configargparse: Updated for version 1.10.2.
+python/python3-glad: Aligned with template
+python/python3-paho-mqtt: Aligned with template
+python/python3-telethon: Updated for version 1.46.0.
+python/uv-bin: Updated for version 0.13.12.
+ruby/ruby-build: Updated for version 20261119.
+system/apple-fonts-SF: Update VERSION.
+system/bat: Updated for version 0.27.0.
+system/conky: Updated for version 1.26.3.
+system/cowsql: Aligned with template
+system/dracut: Updated for version 113.
+system/dust: Updated for version 1.2.8.
+system/eightyone: Updated script
+system/epson-inkjet-printer-escpr: Updated for version 1.8.10.
+system/fatrace: Updated for version 0.20.0.
+system/incus-ui: Updated for version 20261124_7e414048
+system/incus: Updated for version 7.7
+system/limine: Updated for version 12.11.3
+system/mbuffer: updated for version 20261024
+system/nvidia-driver: Updated for version 620.85.02.
+system/nvidia-kernel: Updated for version 620.85.02.
+system/open-vm-tools: Updated for version 13.1.10.
+system/openzfs: Updated script
+system/partclone: Updated for version 0.3.56
+system/pcsc-lite: Fix DOWNLOAD.
+system/rabbitmq-server: Updated for version 4.3.8
+system/raft: Aligned with template
+system/ripgrep: Updated for version 16.0.0.
+system/sbo-maintainer-tools: Updated for version 0.9.11.
+system/silk: Updated for version 2.0.1
+system/smenu: Updated for version 1.6.0.
+system/usermin: Updated for version 2.580.
+system/ventoy: Updated for version 1.1.19
+system/webmin: Updated for version 2.680.
+system/xprintidle: Updated for version 0.4.0.
+system/zellij-bin: Updated for version 0.46.1.
+system/zutty: Updated for version 0.19
++--------------------------+
+Sat Nov 28 01:31:06 UTC 2026
+academic/R: Updated for version 4.6.2
+audio/alsacap: Fix README/slack-desc grammar.
+audio/audacity: Updated for version 3.7.9.
+audio/kew: Updated for version 4.4.2.
+audio/paprefs: Fixed .desktop entry
+desktop/lightdm-slick-greeter: Updated for version 2.2.12
+desktop/makc-wallpapers: Updated for version 8564f36_20261127
+desktop/mate-desktop-environment: Update DOWNLOAD link.
+development/Kiro: Updated for version 1.5.37.
+development/Kiro: Updated for version 1.5.49.
+development/android-studio: Updated for version 2026.2.2.10
+development/antigravity-cli: Updated for version 1.5.15
+development/antigravity-ide: Updated for version 2.8.0
+development/antigravity: Updated for version 2.34.0
+development/apache-maven: Updated for version 3.10.2.
+development/cargo-auditable: Updated for version 0.7.8
+development/composer: Updated for version 2.11.3
+development/dbmate: Updated for version 2.38.2.
+development/electron-bin: Updated for version 45.4.1
+development/ghidra: Updated for version 12.2
+development/goland: Updated for version 2026.2.5.1.
+development/qbs: Updated for version 3.4.0
+development/sdcc: Updated for version 4.4.0
+development/vscode-bin: Updated for version 1.148.0.
+games/VASSAL: Updated for version 3.8.2
+games/atari_8bit_utils: Updated for version 20261127_5623f06
+gis/pgsql-ogr-fdw: Removed (Unmaintained and broken).
+graphics/glslang: Added (OpenGL shader language compiler).
+graphics/renderdoc: Updated for version 1.27
+graphics/spirv-headers: Added (SPIR-V Registry files).
+graphics/spirv-tools: Added (SPIR-V module processing).
+graphics/vips: Updated for version 8.18.8.
+graphics/xviewer: Update for 3.4.20
+libraries/OpenSceneGraph: Aligned with template
+libraries/VulkanSceneGraph: Updated for version 1.1.17.
+libraries/gconfmm: Aligned with template
+libraries/libdraco: Same version with patches compressed.
+libraries/libgta: Aligned with template
+libraries/libmicrohttpd: Updated for version 1.0.11 + new maintainer
+libraries/mujs: Updated for version 1.3.11
+libraries/xapp: Updated for version 3.4.3
+misc/es40: Updated for version 0.95
+misc/goldencheetah: Updated for version 3.7.1
+misc/mediawall: Removed (Suspicious of Bot).
+network/3proxy: Updated for version 1.0.4.
+network/AdGuardHome: Updated for version 1.0.0.
+network/cloudflared-bin: Updated for version 2026.11.2.
+network/element-desktop: Updated for version 1.12.36.
+network/filen-desktop-bin: Updated for version 3.0.54
+network/gallery-dl: Updated for version 1.32.21
+network/helium-browser: Updated for version 0.22.2.1
+network/katana: Added (Crawling and spidering framework).
+network/librewolf: Updated for version 161.0_1
+network/mullvad-browser: Updated for version 16.0.3
+network/mullvadvpn-app: Updated for version 2026.6.
+network/nginx: Updated for version 1.30.8
+network/openntpd: avoid conflicts with stock ntp
+network/openresty: update version 1.31.8.1
+network/opera: Updated for version 141.0.6089.33
+network/pCloudDrive: Updated for version 2.3.1.
+network/protonmail-bridge: Updated for version 3.27.2.
+network/rspamd: Updated for version 4.3.0
+network/telegram: Updated for version 7.4.6.
+network/telegram: Updated for version 7.4.7.
+network/tor-browser: Updated for version 16.0.3.
+network/ufw: Revise default reverse-path filtering
+network/vivaldi: Updated for version 8.3.4191.47.
+network/warpinator: Updated for version 2.0.8
+network/waterfox: Updated for version 6.7.9
+office/ledger-live: Updated for version 4.30.0
+office/python3-xlsx2csv: Updated for version 0.8.7.
+office/qownnotes: Updated for version 26.11.16.
+office/texstudio: update version 4.9.10
+office/xed: Updated for version 3.9.3
+office/xreader: Updated for version 4.6.12
+office/xtrkcad: Updated for version 5.31HS1.
+perl/mod_perl: Updated for version 2.0.14.
+perl/perl-Bit-Vector: Updated for version 7.5.
+perl/perl-Date-Calc: Fix script.
+perl/perl-PDF-API2: Updated for version 2.049
+python/email-validator: Reverted to 2.3.0.
+python/pybind11-legacy: Align with template.
+python/pybind11: Align with template.
+python/python2-nuitka: Updated for version 4.4
+python/python3-bitarray: Updated for version 3.12.4.
+python/python3-feedgen: Added (ATOM & RSS Generator).
+python/python3-nuitka: Updated for version 4.4
+python/python3-passlib: Updated for version 1.9.4.
+python/python3-plotly: Updated README
+python/python3-sentry_sdk: Update for 2.77.0
+python/python3-shtab: Updated for version 1.13.0
+python/python3-slacklog: Updated for version 0.9.6.
+python/python3-socks: Updated for version 3.2.2.
+python/python3-xapp: Updated for version 3.0.6
+python/python3-xcffib: Updated for version 1.14.0
+python/uv-bin: Updated for version 0.13.10.
+system/aide: update version 0.19.5.
+system/apple-fonts-SF: update to 2026
+system/brother-hll2400d-cups: Updated script.
+system/bubblewrap: Updated for version 0.13.1
+system/chkrootkit: update version 0.60
+system/clamav: Updated for version 1.5.5.
+system/conmon: Updated for version 2.2.1
+system/depfinder: Updated for version 2.0
+system/distrobox: Updated for version 1.8.2.6.
+system/docker-compose: Updated for version 5.8.0
+system/jenkins: Updated for version 2.580.3.
+system/lightdm-settings: Update for 2.1.3
+system/limine: Updated for version 12.11.1
+system/mbpfan: Updated for version 2.5.0.
+system/modules: Updated for version 5.7.0
+system/nemo-fileroller: Updated for version 6.8.1
+system/nemo-share: Updated for version 6.8.1.
+system/netdata: Updated for version 2.13.0.
+system/nvidia-driver: Updated for version 620.73.04.
+system/nvidia-kernel: Updated for version 620.73.04.
+system/nvidia-legacy390-kernel: Update for newer kernel.
+system/nvidia-legacy470-kernel: Update for newer kernel.
+system/nvidia-legacy580-kernel: Updated script.
+system/openrdap: Added (Successor to WHOIS).
+system/ostree: Updated for version 2026.7
+system/partclone: Updated for version 0.3.55
+system/podman: Updated for version 6.2.0
+system/pueue: Updated for version 4.0.5.
+system/qdirstat: Updated for version 2.0.1
+system/restic: Updated for version 0.20.0
+system/setconf: Updated for version 0.7.8.
+system/slackresolve: Removed (Maintainer request)
+system/stress-ng: update version 0.22.02
+system/superfile: Updated for version 1.6.1.
+system/timeshift: Updated for version 26.11.2
++--------------------------+
+Sat Nov 21 02:02:23 UTC 2026
+desktop/vbox-runner: Updated for version git_20210826_49db8f7.
+development/acpica: Updated for version 20260930.
+development/gsoap: Updated for version 2.8.147.
+development/php-xdebug: Updated for version 3.1.6.
+libraries/php-pgsql: Updated for version 7.4.33.
+libraries/qt5-postgresql: Updated for v. 5.15.3_20220318_e507d3e5.
+python/python2-cryptography: Remove python3-wheel from REQUIRES.
+system/p7zip: Only pass -std=gnu++14 to the C++ compiler.
+system/virtualbox-addons: Updated for version 7.0.26.
+system/virtualbox-extension-pack: Updated for version 7.0.26.
+system/virtualbox-kernel: Updated for version 7.0.26.
+system/virtualbox: Updated for version 7.0.26.
++--------------------------+
+Sat Nov 21 01:54:55 UTC 2026
+academic/free42: Updated for version 3.5.4
+academic/lammps: Updated for version 2026.09.30_update1.
+academic/molden: Fix EMAIL.
+academic/plus42: Updated for version 1.5.4
+audio/bluplay: Updated for version 0.4.0.
+audio/drumkv1: Updated for version 1.5.2.
+audio/mpd: Updated for version 0.24.15
+audio/mpdscribble: Fixed build for updated mpd
+audio/padthv1: Updated for version 1.5.2.
+audio/reaper: Updated for version 7.86
+audio/samplv1: Updated for version 1.5.2.
+audio/synthv1: Updated for version 1.5.2.
+desktop/ClamAV-GUI: Updated for version 1.5.1
+desktop/caja: Updated for version 1.28.1.
+desktop/cinnamon-desktop: Updated for version 6.8.1
+desktop/hsetroot: Updated for version 1.1.0
+desktop/lightdm-slick-greeter: Updated for version 2.2.10
+desktop/mate-media: Updated for version 1.28.2.
+desktop/mate-session-manager: Updated for version 1.28.2.
+desktop/mate-system-monitor: Updated for version 1.28.2.
+desktop/mate-utils: Updated for version 1.28.3.
+desktop/recoll: Updated for version 1.45.0.
+desktop/standard-notes-bin: Updated for version 3.203.0
+development/Kiro: Updated for version 1.4.236.
+development/Kiro: Updated for version 1.5.11.
+development/SQLAlchemy: Updated for version 2.0.58.
+development/amazon-corretto: Updated for version 17.0.21.1.2.
+development/antigravity-cli: Updated for version 1.5.10
+development/antigravity-ide: Updated for version 2.7.0
+development/antigravity: Updated for version 2.32.1
+development/apache-maven: Updated for version 3.10.1.
+development/astyle: Updated for version 3.6.24.
+development/aws-cdk: Updated for version 2.1149.0.
+development/cargo-audit: Added (Rust dependency scanner).
+development/chatgpt: Updated for version 26.1117.31558.
+development/cloc: Version bump to 2.12
+development/cudatoolkit_13: Set {BASE_,SHORT_}VERSION
+development/dbmate: Update README.
+development/dkms: Updated for version 3.4.5
+development/electron-bin: Updated for version 45.3.4
+development/gambas3: Update README.
+development/github-cli: Updated for version 2.104.0
+development/icon: Updated for version 9.5.25a
+development/jdk: Updated for version 8u513.
+development/jenv: Updated for version 0.6.0 + new maintainer
+development/jpm: Fix build.
+development/mongodb-compass: Updated for version 1.53.3.
+development/mongodb-shell: Updated for version 2.14.3.
+development/openFPGALoader: Added (FPGA programming utility).
+development/php82: Updated for version 8.2.36
+development/php84: Updated for version 8.4.28
+development/rider: Updated for version 2026.3.0.1.
+development/smartgit: Updated for version 26.1.059
+development/sonarqube: Update README.
+development/src-vcs: update to 1.46
+development/tora: Update README.
+development/vscode-bin: Updated for version 1.147.0.
+development/zulu-openjdk11: Updated for version 11.0.33.1.
+development/zulu-openjdk17: Updated for version 17.0.21.1.
+development/zulu-openjdk21: Updated for version 21.0.13.1.
+development/zulu-openjdk25: Updated for version 25.0.5.1.
+development/zulu-openjdk8: Updated for version 8.0.98.201.
+development/zxbasicstudio: Updated for version 1.8.0_beta7
+games/VASSAL: Updated for version 3.8.1
+games/alephone: Updated for version 20261114.
+games/alienarena: Update MD5SUM and DOWNLOAD link.
+games/dopewars: Updated for version 1.7.0.
+games/duckstation: Updated for version 0.1_5624.
+games/gbrainy: Fix MD5SUM.
+games/golly: Updated for version 5.1.
+games/mame: Remove old groovy patches.
+games/marathon-data: Updated for version 20261114.
+games/marathon-infinity-data: Updated for version 20261114.
+games/marathon2-data: Updated for version 20261114.
+games/xroar: Updated for version 1.13, SDL3 support.
+games/zsnes: Updated for version 2.3.9.
+gis/gdal: Update README.
+gis/grass: Update README.
+gis/mapnik: Update README.
+gis/ossim: Updated script.
+gis/postgis: Updated for version 3.7.0.
+gis/saga-gis: Update README.
+git/ci: Update CI dependencies.
+graphics/Blender: Updated for version 5.3.0
+graphics/OpenSubdiv: Updated for version 3.8.0
+graphics/autotrace: Version bump to 0.31.11
+graphics/hugin: Updated for version 2024.0.1.
+graphics/paraview: Updated for version 6.2.1
+graphics/renderdoc: Updated for version 1.26
+graphics/xdot: Updated for version 1.6
+graphics/xviewer: Updated for version 3.4.19
+ham/gridtracker2: Updated for version 2.261117.7.
+ham/sdrangel: Updated for version 8.2.0.
+ham/sgp4: Updated for version 3.0.
+libraries/Botan: Updated for version 3.14.1.
+libraries/MDI_Library: Updated README.
+libraries/PLUMED: Updated for version 2.10.2.
+libraries/SOPE: Update README.
+libraries/fzssh: Updated for version 1.5.2.
+libraries/hoel: Update README.
+libraries/libdbi-drivers: Update README.
+libraries/libdraco: Updated for version 1.5.9.
+libraries/libfdk-aac: Updated for version 3.0.0
+libraries/libfilezilla: Updated for version 0.59.0.
+libraries/libkml: Updated script
+libraries/libzdb: Update README.
+libraries/n2p2: Added (Optional dependency for lammps).
+libraries/ng-log: Added (Application-level logging).
+libraries/php-ext-xz: Added (XZ compression support for PHP).
+libraries/process-cpp: Version bump to 3.1.1
+libraries/scafacos: Updated README
+libraries/spdlog: Update README.
+libraries/tclap: Updated for version 1.2.5.
+libraries/utfcpp: Updated for version 5.0.0.
+libraries/vigra: Updated for version 1.12.4.
+libraries/xapp: Updated for version 3.4.2
+misc/es40: Updated for version 0.94
+misc/mediawall: Added (TV wall estimator).
+misc/mosquitto: Updated for version 2.1.4
+multimedia/droidcam: Updated for version 2.1.7
+multimedia/munt: Updated for version 2.8.4.
+multimedia/obs-studio-legacy: Align with template
+multimedia/obs-studio: Align with template
+multimedia/youtube-music: Updated for version 3.12.1.
+network/acme.sh: Updated for version 3.1.7.
+network/amneziawg-go: Updated for version 3.1.20261116.
+network/anydesk: Updated for version 8.1.1.
+network/brave-browser: Updated for version 1.100.58
+network/brave-origin: Updated for version 1.100.58
+network/cisco-secure-client-vpn: Updated for version 5.1.21.2728.
+network/cloudflared-bin: Updated for version 2026.11.1.
+network/deskflow: Updated script
+network/discord: Version bump to 1.0.170
+network/dropbox: Updated for version 280.4.5053.
+network/exim: Update README.
+network/filezilla: Updated for vesion 3.72.1.
+network/franz: Updated for version 6.11.3.
+network/gallery-dl: Updated for version 1.32.20
+network/helium-browser: Updated for version 0.22.1.1
+network/hydra: Update README.
+network/kea: Update README.
+network/librespeed-cli: Updated for version 1.0.15
+network/librewolf: Updated for version 160.0.1_1
+network/llhttp: Updated for version 9.4.4.
+network/mattermost-bin: Update README.
+network/microsoft-edge: Updated for version 158.0.4370.33.
+network/mullvad-browser: Updated for version 16.0.2
+network/nginx: Updated for version 1.30.7
+network/opera: Updated for version 140.0.6074.36
+network/privoxy: Updated for version 4.2.0
+network/prosody: Updated for version 0.12.6.
+network/pure-ftpd: Update README.
+network/pwntools: Updated for version 4.15.1
+network/radar: Updated for version 1.20.3.
+network/repology-cli: Updated script
+network/rtorrent: Updated for version 0.16.28.
+network/snort: Updated for version 3.13.2.0.
+network/sqlrelay: Update README.
+network/ssvnc: Added (Enhanced TightVNC viewer).
+network/static-web-server: Updated for version 2.44.3
+network/tailscale: Updated for version 1.104.7
+network/telegram: Updated for version 7.4.4.
+network/unicornscan: Fix doc ownership.
+network/warpinator: Updated for version 2.0.7
+network/wireshark: Updated for version 4.6.10.
+network/yate: Update README.
+network/yt-dlp-bin: Compress docs/* with xz.
+network/zen-browser: Updated for version 1.24.3b
+office/LibreOffice: Update README.
+office/antiword: Updated upstream webpage info.
+office/atril: Updated for version 1.28.7.
+office/flowkeeper: Removed (Unmaintained for too long).
+office/hebcal: Updated for version 5.18.0.
+office/ledger-live: Updated for version 4.28.0
+office/qownnotes: Updated for version 26.11.12.
+office/xed: Updatedl for version 3.9.2
+office/xreader: Updated for version 4.6.11
+perl/MoarVM: Updated for version 2026.11
+perl/nqp: Updated for version 2026.11
+perl/perl-CPAN-Changes: Updated for version 5.000005
+perl/perl-Capture-Tiny: ARCH=noarch.
+perl/perl-Cpanel-JSON-XS: Version bump to 4.81
+perl/perl-Cpanel-JSON-XS: Version bump to 4.82
+perl/perl-Modern-Perl: Updated for version 1.20250607, new maint.
+perl/perl-config-general: Updated for version 2.69
+perl/rakudo: Updated for version 2026.11
+python/email-validator: Updated for version 2.4.0.
+python/python3-click-option-group: Version bump to 0.5.10
+python/python3-distlib: Version bump to 0.4.4
+python/python3-exceptiongroup: Updated for version 1.3.2.
+python/python3-findpython: Version bump to 0.9.0
+python/python3-loguru: Updated for version 0.8.0.
+python/python3-niquests: Version bump to 3.21.3
+python/python3-paho-mqtt: Updated for version 2.2.0
+python/python3-pytz: Version bump to 2026.6
+python/python3-pyzmq: Updated for version 27.3.0
+python/python3-qh3: Version bump to 2.1.0
+python/python3-setuptools-git-versioning: Updated for version 3.2.2.
+python/python3-slugify: Version bump to 9.2.0
+python/python3-texttable: Updated for version 1.7.3.
+python/python3-threadpoolctl: Version bump to 3.8.0
+python/python3-tornado: Version bump to 6.6.1
+python/python3-tus.py: Version bump to 1.4.0
+python/python3-xapp: Updated for version 3.0.5
+python/uv-bin: Updated for version 0.13.9.
+system/7zip: Updated for version 26.06
+system/TLP: Added support for tlp-pd and tlp-rdw
+system/aegis-rs: Added (Aegis compatible OTP generator).
+system/apache-activemq: Updated for version 6.4.0.
+system/collectd: Update README.
+system/gammu: Update README.
+system/hwloc: Updated for version 2.16.0.
+system/intel-microcode: Updated for version 20261110
+system/lightdm-settings: Updated for version 2.1.2
+system/lightdm: Change download link
+system/limine: Updated for version 12.10.0
+system/llama.cpp: update for a new cudatoolkit
+system/mongodb: Updated for version 8.3.17.
+system/monit: Updated for version 6.1.0.
+system/monitoring-plugins: Update README.
+system/motion: Update README.
+system/partclone: Updated for version 0.3.54
+system/pis: Updated for version 0.5.0 + new maintainer
+system/postgresql19: Added (Object-relational database management system).
+system/powerpanel: Updated script.
+system/powershell: Updated for version 7.7.0.
+system/prometheus: Updated for version 3.16.0
+system/rsyslog: Update README.
+system/sbo-maintainer-tools: Updated for version 0.9.10.
+system/timeshift: Updated for version 26.11.1
+system/unrtf: Updated for version 0.21.13.
++--------------------------+
+Sat Nov 14 01:06:22 UTC 2026
+academic/OpenFOAM: Mark as 64-bit only.
+academic/bibletime: Mark as 64-bit only.
+academic/blas: Updated for version 3.12.1
+academic/cblas: Updated for version 3.12.1
+academic/free42: Updated for version 3.5.3
+academic/gaiasky: Update README and doinst.sh.
+academic/lapack: Updated for version 3.12.1
+academic/lapacke: Updated for version 3.12.1
+academic/octave: Updated for version 11.3.0
+academic/plus42: Updated for version 1.5.3
+academic/scmutils: Mark as 64-bit only.
+academic/zotero: Updated for version 10.0.8
+audio/FAudio: Orphaned (unmaintained).
+audio/bluplay: Updated for version 0.3.1.
+audio/cubeb: Orphaned (unmaintained).
+audio/wildmidi: Orphaned (unmaintained).
+desktop/TriliumNotes: Updated for version 0.107.0.
+desktop/bottles: Orphaned (unmaintained).
+desktop/conky-manager: Mark as 64-bit only.
+desktop/copyq: Mark as 64-bit only.
+desktop/dpscreenocr: Mark as 64-bit only.
+desktop/qtpass: Mark as 64-bit only.
+desktop/sxbar: Added (Status bar for xorg).
+desktop/xapp-symbolic-icons: Updated for version 1.1.2
+development/Catch: Orphaned (unmaintained).
+development/Kiro: Updated for version 1.4.178.
+development/SQLAlchemy: Updated for version 2.0.57.
+development/a68g: Updated for version 3.14.0
+development/antigravity-cli: Updated for version 1.5.3
+development/antigravity: Updated for version 2.29.1
+development/aspnetcore-runtime-10.0: Updated for version 10.0.15.
+development/aspnetcore-runtime-11.0: Added (ASP.NET 11.0 runtime)
+development/aspnetcore-runtime-8.0: Updated for version 8.0.34.
+development/aspnetcore-runtime-9.0: Updated for version 9.0.23.
+development/astyle: Updated for version 3.6.23.
+development/atasm: Updated for version 1.32.
+development/aws-cdk: Updated for version 2.1148.1.
+development/chatgpt: Updated for version 26.1103.60933.
+development/clojure: Mark as 64-bit only.
+development/composer: Updated for version 2.11.2
+development/dasm: Updated for version 2.20.18.
+development/ddisasm: Mark as 64-bit only.
+development/dfu-programmer: Orphaned (unmaintained).
+development/dockle: Added (Docker container security linter).
+development/dotnet-runtime-10.0: Updated for version 10.0.15.
+development/dotnet-runtime-11.0: Added (Runtime for .NET 11.0).
+development/dotnet-runtime-8.0: Updated for version 8.0.34.
+development/dotnet-runtime-9.0: Updated for version 9.0.23.
+development/dotnet-sdk-10.0: Updated for version 10.0.404.
+development/dotnet-sdk-11.0: Added (Development framework).
+development/dotnet-sdk-8.0: Updated for version 8.0.428.
+development/dotnet-sdk-9.0: Updated for version 9.0.321.
+development/eh: Updated for version 1.10.0
+development/electron-bin: Updated for version 45.2.3
+development/erlang-otp: Updated for version 27.3.4.19
+development/gerbil: Mark as 64-bit only.
+development/janet: Updated for version 1.43.0 + new maintainer
+development/kubesec: Added (Kubernetes manifest security analyser).
+development/lazygit: Updated for version 0.66.3
+development/libnvidia-container: Mark as 64-bit only.
+development/mongodb-shell: Updated for version 2.14.2.
+development/nodejs22: Updated for version 22.23.5.
+development/notepad++: Updated for version 8.9.9.1
+development/onetrueawk: Updated for version 20261106.
+development/rider: Updated for version 2026.3.
+development/rustup: Updated for version 1.29.3.
+development/sourcegit: Updated for version 2026.24
+development/trivy: Added (Security scanner).
+development/ucpp: Updated for version 1.3.6.
+development/velero-bin: Updated for version 1.18.4
+development/vscode-bin: Updated for version 1.146.0.
+development/xasm: Build with dmd, not ldc2.
+development/z88dk: Updated for version 2.5.
+development/zig: Updated for version 0.17.1
+development/zulu-openjdk11: Bump zulu build.
+development/zulu-openjdk8: Bump zulu build.
+games/OpenRA: Mark as 64-bit only.
+games/RMG: Orphaned (unmaintained) + 64-bit-only.
+games/alienarena: Update MD5SUM.
+games/cyphesis: Switch to postgresql18.
+games/devilutionx: Adapt for fmt-12.2.1
+games/duckstation: Orphaned (unmaintained).
+games/gbrainy: Update homepage and source
+games/larn: New maintainer.
+games/mesen-x: Orphaned (unmaintained).
+games/moria: New maintainer.
+games/mupen64plus-extraplugins: Orphaned (unmaintained).
+games/mupen64plus-input-raphnetraw: Orphaned (unmaintained).
+games/mupen64plus-nightly: Orphaned (unmaintained).
+games/mupen64plus-rsp-parallel: Orphaned (unmaintained).
+games/mupen64plus-video-angrylionplus: Orphaned (unmaintained).
+games/mupen64plus-video-parallel: Orphaned (unmaintained).
+games/oolite: Updated for version 1.92.1
+games/rogue: New maintainer.
+games/rpcs3: Orphaned (unmaintained).
+games/stepmania: Orphaned (unmaintained).
+gis/pdal: Switch to postgresql18.
+gis/pointcloud: Switch to postgresql18.
+gis/postgis: Switch to postgresql18.
+gis/therion: Adapt for fmt-12.2.1
+graphics/mangohud: Orphaned (unmaintained).
+graphics/renderdoc: Updated for version 1.25
+graphics/tgif-QPL: New maintainer
+graphics/xviewer: Updated for version 3.4.18
+graphics/yafaray-blender: Orphaned (by maintainer req), 64-bit only.
+graphics/yafaray: Orphaned (by maintainer request).
+ham/gridtracker2: Updated for version 2.261108.4.
+ham/sdrangel: Updated for version 8.1.0.
+libraries/MDI_Library: Updated script.
+libraries/SDL_audiolib: Adapt for fmt-12.2.1
+libraries/cpp-httplib: Orphaned (unmaintained).
+libraries/cpp-jwt: Orphaned (unmaintained).
+libraries/crossguid: Orphaned (unmaintained).
+libraries/cspice: Added (Observation Geometry System).
+libraries/fmt: Updated for version 12.2.1
+libraries/libADLMIDI: Orphaned (unmaintained).
+libraries/libbass: Orphaned (unmaintained).
+libraries/libbassmidi: Orphaned (unmaintained).
+libraries/libfm-qt: Mark as 64-bit only.
+libraries/libpqxx: Remove INSTALL.
+libraries/libpqxx: Updated for version 7.10.6.
+libraries/libudfread: Orphaned (unmaintained).
+libraries/libxnvctrl: Mark as 64-bit only.
+libraries/lua-argparse: Added (Lua comand line parser module).
+libraries/lua-inifile: Added (Lua .ini file parser module).
+libraries/lxqt-qtplugin: Mark as 64-bit only.
+libraries/mbevocoder: Added (AMBE, AMBE+2 and IMBE vocoder).
+libraries/openimagedenoise: Mark as 64-bit only.
+libraries/pgtcl-ng: Switch to postgresql18.
+libraries/php-pgsql: Switch to postgresql18.
+libraries/psqlodbc: Switch to postgresql18.
+libraries/qt-avif-image-plugin: Updated for version 0.10.9.
+libraries/qt-jpegxl-image-plugin: Updated for version 0.9.2.
+libraries/qt5-postgresql: Remove INSTALL doc.
+libraries/qt5-postgresql: Switch to postgresql18.
+libraries/qt6keychain: Mark as 64-bit only.
+libraries/rapidyaml: Orphaned (unmaintained).
+libraries/spdlog: Use external fmt
+libraries/virtualpg: Switch to postgresql18.
+libraries/vocoscodec: Added (Angel61 vocoder).
+libraries/zycore-c: Orphaned (unmaintained).
+libraries/zydis: Orphaned (unmaintained).
+misc/OSCAR: Mark as 64-bit only.
+misc/modprobed-db: Updated for version 2.52.
+multimedia/MuseScore-Legacy: Updated for version 3.6.2
+multimedia/MuseScore: Updated for version 4.7.7
+multimedia/devedeng: Updated for version 4.22.1
+multimedia/vokoscreenNG: Mark as 64-bit only.
+multimedia/yt-x: Mark as 64-bit only.
+network/3proxy: Updated for version 1.0.3.
+network/Electrum-bin: Updated for version 4.8.4.
+network/LOIC: Removed (upstream no longer maintained).
+network/amneziawg-kernel: Updated for version 3.1.20261113.02.
+network/baikal: Updated for version 0.13.0.
+network/brave-browser: Updated for version 1.99.57
+network/brave-origin: Updated for version 1.99.57
+network/bsky-desktop-bin: Updated for version 1.3.1
+network/cloudflared-bin: Updated for version 2026.11.0.
+network/deskflow: Mark as 64-bit only.
+network/discord: Version bump to 1.0.169
+network/dog-bin: Added (Command line DNS client).
+network/dog: Removed (replaced with dog-bin).
+network/dovecot-pgsql: Bump postgresql to 18
+network/dropbox: updated for version 279.4.5723.
+network/element-desktop: Updated for version 1.12.35.
+network/franz: Updated for version 6.11.1.
+network/halloy: Updated for version 2026.10
+network/helium-browser: Updated for version 0.21.3.1
+network/helm: update to 4.3.2
+network/kismet: Updated for version 2026.10.R1.
+network/libressl: Updated for version 4.4.1
+network/librewolf: Updated for version 160.0_1
+network/metasploit-framework-bin: Updated for version 6.5.10.
+network/microsoft-edge: Updated for version 157.0.4341.46.
+network/mullvad-browser: Updated for version 16.0.1
+network/opera: Updated for version 140.0.6074.18
+network/pgpool-II: Updated for version 4.7.3.
+network/postfix-pgsql: Bump postgresql to 18
+network/prosody-mod-block-strangers: Updated MD5SUM.
+network/prosody-mod-cloud-notify: Updated for version hg6595.
+network/prosody-mod-turncredentials: Removed.
+network/prosody-mod-vcard-muc: Updated for version hg6573.
+network/rclone-src: Updated for version 1.76.0
+network/rclone: update to 1.76.0
+network/roundcubemail: Updated for version 1.7.6.
+network/spfmilter: Added (SPF mail filter module).
+network/sslscan: Bump openssl patch.
+network/static-web-server: Updated for version 2.44.2
+network/tailscale: Updated for version 1.104.6
+network/telegram: Updated for version 7.4.2.
+network/telegram: Updated for version 7.4.3.
+network/tor-browser: Updated for version 16.0.1.
+network/vivaldi: Updated for version 8.3.4191.44.
+network/waterfox: Updated for version 6.7.8
+network/weechat: Updated for version 4.10.4.
+network/zen-browser: Updated for version 1.24.2b
+office/LibreOffice: Updated for version 26.8.3.1
+office/cups-pdf: removed unused patch
+office/ledger-live: Updated for version 4.26.1
+office/pandoc-bin: Updated for version 3.14
+office/qownnotes: Updated for version 26.11.8.
+office/sigil: Updated for version 2.8.6
+office/smoffice2026: Updated for version 2026_1506
+office/unoconv: Mark as 64-bit only.
+office/wps-office-dicts: Updated for version 26.8.3.1
+office/xed: Updated for version 3.9.1
+office/xreader: Updated for version 4.6.10
+perl/perl-CPANPLUS-Dist-Slackware: Mark as 64-bit only.
+perl/perl-DBD-Pg: Switch to postgresql18.
+perl/perl-Mojo-Pg: Switch to postgresql18.
+perl/perl-Mojolicious: Updated for version 9.54.
+perl/perl-Regexp-Common: Correct spelling error
+perl/perl-iterator-simple-lookahead: Added (perl iterator).
+perl/perl-iterator-simple: Added (perl iterator).
+python/blink-qt: Mark as 64-bit only.
+python/josepy: Updated for version 2.3.0.
+python/python2-nuitka: Updated for version 4.3.5
+python/python3-boto3: Removed (orphaned >180 days).
+python/python3-click-repl: Updated for version 0.4.1.
+python/python3-cmake-build-extension: Orphaned (unmaintained).
+python/python3-dunamai: Updated for version 1.26.5.
+python/python3-maturin: Updated for version 1.16.0.
+python/python3-nuitka: Updated for version 4.3.5
+python/python3-psycopg2: Switch to postgresql18.
+python/python3-puremagic: Orphaned (unmaintained).
+python/python3-sabctools: Orphaned (unmaintained).
+python/python3-sentry_sdk: Updated for version 2.75.0
+python/python3-sipclients3: Mark as 64-bit only.
+python/python3-xapp: Updated for version 3.0.4
+python/uv-bin: Updated for version 0.13.8.
+python3/python3-psycopg3: Switch to postgresql18.
+system/TLP: Updated for version 1.11.0
+system/bfs: Updated for version 4.1.7
+system/buildah: Mark as 64-bit only.
+system/docker-compose: Updated for version 5.7.0
+system/doublecmd-qt5: Updated for version 1.2.11
+system/gcn64tools: Orphaned (unmaintained).
+system/gdu: Updated for version 5.39.0
+system/gsplus: Updated for version 1.38.0, new maintainer.
+system/nerdctl: Updated for version 2.4.2
+system/nvidia-legacy390-kernel: Add patch for 7.4.x kernel.
+system/nvidia-legacy470-kernel: Add patch for 7.4.x kernel.
+system/onerng: Mark as 64-bit only.
+system/partclone: Updated for version 0.3.53
+system/pgsanity: Switch to postgresql18.
+system/postgresql15: Updated for version 15.20.
+system/postgresql16: Updated for version 16.16.
+system/postgresql17: Updated for version 17.12.
+system/postgresql18: Updated for version 18.7.
+system/postgresql: Removed (EOL).
+system/postgresql: Updated for version 14.25.
+system/powershell: Updated for version 7.6.9.
+system/psensor: Mark as 64-bit only.
+system/qdirstat: Mark as 64-bit only.
+system/rng-tools: Mark as 64-bit only.
+system/slackresolve: Added (Slackware package analyser).
+system/tarlz: Updated for version 0.33.
+system/timeshift: Updated for version 26.11.0
+system/ttf-noto-sans-syriac-eastern: Added (New font).
+system/ttf-noto-sans-syriac-western: Added (New font).
+system/ttf-noto-sans-syriac: Added (New Noto Sans Syriac font).
+system/zellij-bin: Updated for version 0.46.0.
++--------------------------+
+Sat Nov  7 02:12:22 UTC 2026
+academic/Gridcoin-Research: Updated Readme
+academic/MetaPhlAn2: Mark as 64-bit only.
+academic/PhyML: Mark as 64-bit only.
+academic/RAxML: Mark as 64-bit only.
+academic/bcftools: Updated to version 1.25
+academic/bibus: Email removed (Request by maintainer).
+academic/calc: Updated for version 2.17.0.2
+academic/extrema: Email removed (Request by maintainer).
+academic/fastqc: Updated for version 0.13.0
+academic/free42: Updated for version 3.5.1
+academic/glpk: Email removed (Request by maintainer).
+academic/hyphy: Mark as 64-bit only.
+academic/lammps: Marked as x86_64 only
+academic/locarna: Set to 64-bit only in locarna.info
+academic/meme-suite: Mark as 64-bit only.
+academic/ngspice-wave: Updated for version 0.1.3.
+academic/plus42: Updated for version 1.5.1
+academic/pysam: Updated for version 0.24.1
+academic/qhull: Email removed (Request by maintainer).
+academic/samtools: Updated for version 1.25
+academic/seaview: Mark as 64-bit only.
+audio/bluplay: Updated for version 0.3.0.
+audio/carla: Update README (pyliblo => python3-pyliblo2).
+audio/clementine: Revert back to 1.4.1 to not require qt6
+audio/drumkv1: Updated for version 1.5.1.
+audio/gtklick: Update dependencies (pyliblo => python2-pyliblo).
+audio/mac: Updated for version 13.45.
+audio/mididings: Update dependencies (pyliblo => python3-pyliblo).
+audio/ngjackspa: Use wget-friendly download.
+audio/padthv1: Updated for version 1.5.1.
+audio/patchage: Email removed (Request by maintainer).
+audio/reaper: Updated for version 7.85
+audio/samplv1: Updated for version 1.5.1.
+audio/synthv1: Updated for version 1.5.1.
+audio/tagtool: Email removed (Request by maintainer).
+audio/vamp-plugin-sdk: Email removed (Request by maintainer).
+audio/xmp: Updated for version 4.3.1, new maintainer.
+desktop/ClamAV-GUI: Marked as x86_64 only
+desktop/cellwriter: Email removed (Request by maintainer).
+desktop/cinnamon-desktop: Updated for version 6.8.0
+desktop/dwm: Email removed (Request by maintainer).
+desktop/enlightenment: Email removed (Request by maintainer).
+desktop/fedora-wallpapers: Added (New wallpaper).
+desktop/gmrun: Email removed (Request by maintainer).
+desktop/gtk-engines: Email removed (Request by maintainer).
+desktop/insync-thunar: Mark as 64-bit only.
+desktop/lumina: Email removed (Request by maintainer).
+desktop/ratpoison: Email removed (Request by maintainer).
+desktop/superkey-launch: Email removed (Request by maintainer).
+desktop/wmpulsemixer: Updated for version 0.2.2
+desktop/x-tile: Email removed (Request by maintainer).
+desktop/yaru-icon-theme: Updated for version 26.10.3
+development/Kiro: Updated for version 1.4.121.
+development/Kiro: Updated for version 1.4.86.
+development/alire: Updated for version 2.1.1
+development/antigravity-cli: Updated for version 1.4.12
+development/antigravity: Updated for version 2.28.2
+development/aws-cdk: Updated for version 2.1148.0.
+development/bfg: Email removed (Request by maintainer).
+development/bigloo: Email removed (Request by maintainer).
+development/bluefish: Email removed (Request by maintainer).
+development/cpan2tgz: Updated for version 20261102_ccb86bd
+development/cudatoolkit_13: Updated for version 13.5.0
+development/d-tools: Updated for version 2.114.0
+development/dmd: Updated for version 2.114.0
+development/dub: Updated for version 1.43.0
+development/ebe: Email removed (Request by maintainer).
+development/electron-bin: Updated for version 45.2.2
+development/enki: Email removed (Request by maintainer).
+development/gauche: Email removed (Request by maintainer).
+development/gcli: Updated for version 2.14.0.
+development/geany-plugins: Email removed (Request by maintainer).
+development/geany: Email removed (Request by maintainer).
+development/gisto: Email removed (Request by maintainer).
+development/gitnuro: Updated for version 2.1.0
+development/go-size-analyzer: Added (Go Analyzer).
+development/gosec: Added (Go source security analyser).
+development/gtkextra: Email removed (Request by maintainer).
+development/heroku-cli: Updated for version 11.12.1.
+development/hexedit: Email removed (Request by maintainer).
+development/jsmin: Email removed (Request by maintainer).
+development/kube-score: Added (Kubernetes manifest analyzer).
+development/letos: Updated for version 4.0.4
+development/lighttable: Email removed (Request by maintainer).
+development/medit: Email removed (Request by maintainer).
+development/mit-scheme: Email removed (Request by maintainer).
+development/ninja-ide: Email removed (Request by maintainer).
+development/nodejs22: Email removed (Request by maintainer).
+development/notepad++: Updated for version 8.9.9
+development/pycharm: Updated for version 2026.2.4
+development/quilt: Email removed (Request by maintainer).
+development/scite: Email removed (Request by maintainer).
+development/scite: Updated for version 5.6.8.
+development/shfmt: Added (Shell parser, formatter, and interpreter).
+development/smalltalk: Email removed (Request by maintainer).
+development/spin: Email removed (Request by maintainer).
+development/sqlitebrowser: Email removed (Request by maintainer).
+development/src-vcs: Email removed (Request by maintainer).
+development/textadept: Email removed (Request by maintainer).
+development/uemacs: Email removed (Request by maintainer).
+development/vscode-bin: Updated for version 1.145.1.
+development/vscodium: Updated for version 1.143.17232.
+development/xasm: Updated for version 3.3.0.
+development/xxd-standalone: Add README note about versions.
+development/zizmor: Updated for version 1.32.0.
+development/zulu-openjdk17: Updated for version 17.0.21.0.3.
+development/zulu-openjdk21: Updated for version 21.0.13.0.3.
+development/zulu-openjdk25: Updated for version 25.0.5.0.3.
+games/VASSAL: Updated for version 3.8.0
+games/alienarena: Version bump to 7.72.4
+games/freeciv: Email removed (Request by maintainer).
+games/gbrainy: Email removed (Request by maintainer).
+games/lutris: Email removed (Request by maintainer).
+games/nsudoku: Email removed (Request by maintainer).
+games/openmsx: Updated for version 22.0
+games/pysolfc: Updated for version 3.7.0.
+games/sameboy: Updated for version 1.0.5.
+games/simsu: Email removed (Request by maintainer).
+games/supertuxkart: Email removed (Request by maintainer).
+gis/TauDEM: Mark as 64-bit only.
+graphics/Blender: Updated for version 5.2.3
+graphics/blender: Email removed (Request by maintainer).
+graphics/brlcad: Email removed (Request by maintainer).
+graphics/evolus-pencil: Email removed (Request by maintainer).
+graphics/mirage: Email removed (Request by maintainer).
+graphics/pencil3: Removed (Use pencil).
+graphics/pngquant: Email removed (Request by maintainer).
+graphics/renderdoc: Updated for version 1.24
+graphics/scrot: Email removed (Request by maintainer).
+graphics/ueberzugpp: Updated for version 2.9.11.
+graphics/zbar: Updated for version 0.23.95.
+ham/lpcnetfreedv: use local lpcnet191005
+ham/qlog: Updated for version 0.54.2.
+libraries/GtkD: Mark as 64-bit only.
+libraries/MDI_Library: Marked as x86_64 only
+libraries/SDL3: Updated for version 3.4.20
+libraries/SDL_gfx: Email removed (Request by maintainer).
+libraries/afflib: Updated for version 3.7.23.
+libraries/ahven: Updated for version 2.9
+libraries/allegro: Email removed (Request by maintainer).
+libraries/daq: Updated for version 3.0.29.
+libraries/dbcsr: Mark as 64-bit only.
+libraries/fzssh: Updated for version 1.5.1.
+libraries/ganv: Email removed (Request by maintainer).
+libraries/giblib: Email removed (Request by maintainer).
+libraries/gloox: Email removed (Request by maintainer).
+libraries/htslib: Updated for version 1.25
+libraries/imlib2: Email removed (Request by maintainer).
+libraries/libROM: Mark as 64-bit only.
+libraries/libcamera: Updated for version 0.8.0
+libraries/libdispatch: Updated for version 6.4.2.
+libraries/libmediainfo: Email removed (Request by maintainer).
+libraries/libopenshot-audio: Updated for version 1.0.2
+libraries/libopenshot: Updated for version 1.1.0
+libraries/libtar: Email removed (Request by maintainer).
+libraries/libversion: Updated for version 3.0.5.
+libraries/libxmp: Updated for version 4.7.4, new maintainer.
+libraries/libzen: Email removed (Request by maintainer).
+libraries/parsec: Mark as 64-bit only.
+libraries/php-oci8: Mark as 64-bit only.
+libraries/qt6: Updated for version 6.8.5.
+libraries/qutepart: Email removed (Request by maintainer).
+libraries/rabbitmq-c: Updated for version 0.18.1
+libraries/scalapack: Mark as 64-bit only.
+libraries/stormlib: Updated for version 9.40.
+libraries/ucl: Email removed (Request by maintainer).
+libraries/unixODBC: Updated for version 2.3.14.
+libraries/uriparser: Updated for version 1.0.3.
+misc/SecLists: Updated for version 2026.2.
+misc/asterixInspector: Email removed (Request by maintainer).
+misc/dmg2img: Email removed (Request by maintainer).
+misc/exploitdb: Updated for version 2026_10_27.
+misc/gcp: Email removed (Request by maintainer).
+misc/ollama: Updated for version 0.40.15.
+misc/recode: Email removed (Request by maintainer).
+misc/stardict: Email removed (Request by maintainer).
+misc/yubioath-desktop: Updated for version 7.5.0.
+multimedia/MuseScore: Updated for version 4.7.6
+multimedia/devedeng: Updated script
+multimedia/exaile: Email removed (Request by maintainer).
+multimedia/freetube: Updated for version 0.26.0.
+multimedia/gmtp: Email removed (Request by maintainer).
+multimedia/inputstream.adaptive: Version bump to 21.5.26
+multimedia/mediainfo: Email removed (Request by maintainer).
+multimedia/munt: Updated for version 2.8.3.
+multimedia/openshot: Updated for version 4.1.0
+multimedia/pipe-viewer: Updated for version 0.5.9.
+multimedia/pitivi: Email removed (Request by maintainer).
+multimedia/spotify: Email removed (Request by maintainer).
+multimedia/spotify: Fix post-installation script.
+multimedia/strawberry: Mark as 64-bit only.
+network/AdGuardHome: Updated for version 0.107.80.
+network/Electrum-bin: Set APPIMAGE variable in extracted AppRun.
+network/LOIC: Email removed (Request by maintainer).
+network/brave-browser: update to 1.99.55
+network/brave-origin: update to 1.99.55
+network/cloudflared-bin: Updated for version 2026.10.7.
+network/conkeror: Removed (orphaned and download is broken).
+network/discord: Version bump to 1.0.168
+network/elinks: Use wget-friendly download.
+network/etherape: Email removed (Request by maintainer).
+network/franz: Updated for version 6.11.0.
+network/gallery-dl: Updated for version 1.32.19
+network/geoipupdate: Updated for version 8.0.0
+network/helium-browser: Updated for version 0.20.3.1
+network/ip2location-c: Email removed (Request by maintainer).
+network/ipv6calc: Email removed (Request by maintainer).
+network/librewolf: Updated for version 159.0.1_1
+network/metasploit-framework-bin: Updated for version 6.5.9.
+network/mitmproxy-bin: Add no-upgrade note.
+network/onedrive: Updated for version 2.5.12
+network/opera: Updated for version 139.0.6053.22
+network/rtorrent: Updated for version 0.16.27.
+network/signal-desktop: Updated for version 8.34.0.
+network/slack: Email removed (Request by maintainer).
+network/sopcast-player: Removed (never updated since 2011).
+network/sopcast: Removed (never updated since 2010).
+network/squid: Updated for version 7.8.
+network/tailscale: update to 1.104.5
+network/teams-for-linux: Updated for version 2.28.0.
+network/telegram: Updated for version 7.4.0.
+network/telegram: Updated for version 7.4.1.
+network/vivaldi: Updated for version 8.3.4191.30.
+network/vnstat: Updated for version 2.14.
+network/weechat: Updated for version 4.10.2.
+network/zen-browser: Updated for version 1.24b
+network/zoom-linux: Updated for version 7.2.5.6661
+office/ProjectLibre: Mark it as x86_64.
+office/cups-pdf: Updated for version 3.0.3
+office/ledger-live: Updated for version 4.26.0
+office/libreoffice: Fix accident changes.
+office/mdp: Email removed (Request by maintainer).
+office/mupdf: Updated for version 1.28.6.
+office/openoffice.org: Email removed (Request by maintainer).
+office/pdfsam-basic: Updated for version 6.0.10
+office/qownnotes: Updated for version 26.11.5.
+office/sigil: Updated for version 2.8.5
+office/xpad: Email removed (Request by maintainer).
+office/zathura: Fix man page generation.
+office/zettlr: Updated for version 4.9.0.
+perl/perl-Exporter-Tiny: Updated for version 1.006003.
+perl/perl-Net-Works: Mark as 64-bit only.
+perl/perl-Perl-Critic: Use perl-Tidy in REQUIRES.
+perl/perl-Perl-Tidy: Removed (duplicate of perl-Tidy).
+perl/perl-Type-Tiny: Added (Built-in types bundle for Type::Tiny)
+python/pyliblo: Removed (split into python2- and python3-).
+python/python2-nuitka: Updated for version 4.3.4
+python/python2-pyliblo: Added (Replaces old pyliblo for python 2).
+python/python3-caldav: Downgrade to 2.2.6 due to python3.10 req
+python/python3-nuitka: Updated for version 4.3.4
+python/python3-pyliblo: Added (Replaces old pyliblo for python 3)
+python/python3-sentry_sdk: Updated for version 2.74.0
+python/python3-setuptools-gettext: Removed (maintainer request)
+python/python3-socks: Updated for version 3.2.1.
+python/python3-watchdog: Updated README
+python/subuser: Mark as 64-bit only.
+python/uv-bin: Updated for version 0.13.7.
+system/betty: Email removed (Request by maintainer).
+system/bfs: Updated for version 4.1.6
+system/blocaled: Updated for version 0.7.
+system/burp: Email removed (Request by maintainer).
+system/cdw: Email removed (Request by maintainer).
+system/clifm: Updated for verion 1.29.
+system/conky: Updated for version 1.26.0.
+system/davfs2: Email removed (Request by maintainer).
+system/distrobox: Mark it as x86_64.
+system/dosbox-dev: Email removed (Request by maintainer).
+system/dosbox: Email removed (Request by maintainer).
+system/doublecmd-qt5: Updated for version 1.2.10
+system/dump: Email removed (Request by maintainer).
+system/dust: Updated for version 1.2.7.
+system/file-roller: Email removed (Request by maintainer).
+system/firejail: Updated for version 0.9.82.2.
+system/fnt: updated to version 1.9.2
+system/fonts-geist: update to 1.9.2
+system/google-droid-fonts: Email removed (Request by maintainer).
+system/incus-ui: Updated for version 20261102_d380b8fd
+system/incus: Updated for version 7.6
+system/jenkins: Updated for version 2.580.2.
+system/linux-libertine-fonts: Email removed (Request by maintainer).
+system/mediaextract: Updated for version 1.2.2.
+system/mongo-tools: Updated for version 100.20.1.
+system/munin-node: Updated script.
+system/nemo-fileroller: Updated for version 6.8.0
+system/nemo: Updated for version 6.8.1
+system/netdata: Updated for version 2.12.3.
+system/nvidia-driver: Updated for version 620.70.06.
+system/nvidia-kernel: Updated for version 620.70.06.
+system/nvidia-legacy390-driver: Avoid spaces on filenames.
+system/rewise: Updated for version 0.4.0
+system/spacefm: Email removed (Request by maintainer).
+system/tagainijisho: Fix build on -current.
+system/tarlz: Updated for version 0.32.2.
+system/tilda: Email removed (Request by maintainer).
+system/ttf-jigmo: Added (New font).
+system/ttf-ubuntu-font-family: Email removed.
+system/unipicker: Added (Unicode character chooser).
+system/vlock: Email removed (Request by maintainer).
+system/winetricks: Email removed (Request by maintainer).
+system/zzzfm: Email removed (Request by maintainer).
++--------------------------+
 Sat Oct 31 01:33:50 UTC 2026
 academic/Isabelle: Update maintainer email.
 academic/acl2: Update maintainer email.

@@ -1,14 +1,14 @@
 PRGNAM="zulu-openjdk11"
-VERSION="11.0.33"
+VERSION="11.0.33.1"
 HOMEPAGE="https://www.azul.com/downloads/"
-DOWNLOAD="https://cdn.azul.com/zulu/bin/zulu11.90.205-ca-jdk11.0.32.1-linux_aarch32hf.tar.gz \
-          https://cdn.azul.com/zulu/bin/zulu11.92.109-ca-jdk11.0.33-linux_i686.tar.gz"
-MD5SUM="3163044f310ec590472fe60ff3e4b59c \
-        19a352b99d425aa556ac25d3466053e1"
-DOWNLOAD_x86_64="https://cdn.azul.com/zulu/bin/zulu11.92.109-ca-jdk11.0.33-linux_x64.tar.gz \
-                 https://cdn.azul.com/zulu/bin/zulu11.92.109-ca-jdk11.0.33-linux_aarch64.tar.gz"
-MD5SUM_x86_64="d96e62be65531ebb45013c0792124280 \
-               484f71ad5a26d03d7861617278c8c61b"
+DOWNLOAD="https://cdn.azul.com/zulu/bin/zulu11.92.113-ca-jdk11.0.33-linux_aarch32hf.tar.gz \
+          https://cdn.azul.com/zulu/bin/zulu11.92.201-ca-jdk11.0.33.1-linux_i686.tar.gz"
+MD5SUM="0c42098947813a6d70b09e777620302d \
+        e13f709a24312b17a637255cf9175d1f"
+DOWNLOAD_x86_64="https://cdn.azul.com/zulu/bin/zulu11.92.201-ca-jdk11.0.33.1-linux_x64.tar.gz \
+                 https://cdn.azul.com/zulu/bin/zulu11.92.201-ca-jdk11.0.33.1-linux_aarch64.tar.gz"
+MD5SUM_x86_64="505f00530ce813a255aade51844c44d9 \
+               f1dc7096260de081ebaa893177f72c1b"
 REQUIRES=""
 MAINTAINER="Andrew Clemons"
 EMAIL="andrew.clemons@gmail.com"

@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+       |-----handy-ruler------------------------------------------------------|
+rehomm4: rehomm4 (native port of Heroes of Might and Magic IV)
+rehomm4:
+rehomm4: ReHoMM4 is a native port of Heroes of Might and Magic IV,
+rehomm4: including both expansions, for Linux, macOS, iOS, Android,
+rehomm4: and Nintendo Switch. It runs directly on hardware without
+rehomm4: Wine, emulators, or VMs.
+rehomm4: NOTE: This package contains only the application. The actual
+rehomm4: game files must be installed separately from your GOG copy
+rehomm4: on first launch.
+rehomm4:
+rehomm4: Homepage: https://github.com/evilHazzarD/ReHoMM4

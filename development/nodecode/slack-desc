@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+        |-----handy-ruler------------------------------------------------------|
+nodecode: nodecode (AI coding agent CLI in Common Lisp)
+nodecode:
+nodecode: Nodecode is an open-source AI coding agent written in Common Lisp
+nodecode: (SBCL). It runs locally as a persistent process with a terminal UI,
+nodecode: MCP client and server support, local or remote LLM providers, and
+nodecode: self-extending cells.
+nodecode:
+nodecode: Homepage: https://nodecode.ai/
+nodecode:
+nodecode:
+nodecode:

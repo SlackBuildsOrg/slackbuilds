@@ -1,0 +1,205 @@
+#!/bin/bash
+
+# Slackware build script for nodecode
+
+# Copyright 2026 Foresight Labs, The Netherlands
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+#  THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED
+#  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO
+#  EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+#  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+#  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+#  OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+#  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+#  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+#  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+cd $(dirname $0) ; CWD=$(pwd)
+
+PRGNAM=nodecode
+VERSION=${VERSION:-0.1.22}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+CELLS_COMMIT="01ba679bf9063cfa4999ec492bfbad69f5fc37b7"
+NODECODE_COMMIT="e25449a46"
+
+if [ -z "$ARCH" ]; then
+  case "$( uname -m )" in
+    x86_64) ARCH=x86_64 ;;
+    *) echo "Unsupported architecture $(uname -m): x86_64 only." >&2 ; exit 1 ;;
+  esac
+fi
+
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+if [ "$ARCH" != "x86_64" ]; then
+  echo "Unsupported architecture $ARCH: x86_64 only." >&2
+  exit 1
+fi
+
+LIBDIRSUFFIX="64"
+
+set -e
+
+rm -rf $PKG
+mkdir -p $TMP $PKG $OUTPUT
+cd $TMP
+rm -rf $PRGNAM-$VERSION
+tar xvf $CWD/$PRGNAM-$VERSION.tar.gz
+cd $PRGNAM-$VERSION
+chown -R root:root .
+find -L . \
+ \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
+  -o -perm 511 \) -exec chmod 755 {} \+ -o \
+ \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
+  -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \+
+
+# Unpack pinned cells archive
+tar xzf $CWD/cells-$CELLS_COMMIT.tar.gz
+python3 - "$CELLS_COMMIT" <<'PYEOF'
+import json, pathlib, shutil, sys
+
+expected = sys.argv[1]
+bundle = json.loads(pathlib.Path("cells/bundle.json").read_text())
+if bundle["commit"] != expected:
+    raise SystemExit(f"cells/bundle.json commit ({bundle['commit']}) != {expected}")
+git_url = bundle["git"]
+src_root = pathlib.Path(f"cells-{expected}")
+for local_rel, hub_rel in bundle["cells"].items():
+    dst = pathlib.Path("cells") / local_rel
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(src_root / hub_rel, dst)
+    (dst / ".bundle").write_text(f"{git_url}\n{expected}\n{hub_rel}\n")
+PYEOF
+rm -rf cells-$CELLS_COMMIT
+
+# Unpack vendored pure-Lisp Quicklisp dependencies
+mkdir -p lisp-vendor
+for archive in \
+  "alexandria-20241012-git.tgz" \
+  "babel-20260101-git.tgz" \
+  "bordeaux-threads-v0.9.4.tgz" \
+  "cffi-20260101-git.tgz" \
+  "chipz-20230618-git.tgz" \
+  "chunga-20260101-git.tgz" \
+  "cl+ssl-20260101-git.tgz" \
+  "cl-base64-20201016-git.tgz" \
+  "cl-cookie-20241012-git.tgz" \
+  "cl-fad-20220220-git.tgz" \
+  "cl-jpeg-20230214-git.tgz" \
+  "cl-ppcre-20250622-git.tgz" \
+  "cl-sqlite-20190813-git.tgz" \
+  "cl-utilities-1.2.4.tgz" \
+  "clack-20250622-git.tgz" \
+  "closer-mop-20260101-git.tgz" \
+  "dexador-20260101-git.tgz" \
+  "event-emitter-20241012-git.tgz" \
+  "fast-http-20241012-git.tgz" \
+  "fast-io-20221106-git.tgz" \
+  "fast-websocket-20241012-git.tgz" \
+  "flexi-streams-20241012-git.tgz" \
+  "global-vars-20141106-git.tgz" \
+  "hunchentoot-v1.3.1.tgz" \
+  "idna-20120107-git.tgz" \
+  "ironclad-v0.61.tgz" \
+  "iterate-release-d27d7ff4-git.tgz" \
+  "lack-20260101-git.tgz" \
+  "local-time-20260101-git.tgz" \
+  "md5-20210630-git.tgz" \
+  "proc-parse-20190813-git.tgz" \
+  "quri-20260101-git.tgz" \
+  "rfc2388-20180831-git.tgz" \
+  "salza2-2.1.tgz" \
+  "sha1-20211020-git.tgz" \
+  "shasht-20260101-git.tgz" \
+  "slime-v2.32.tgz" \
+  "smart-buffer-20211020-git.tgz" \
+  "split-sequence-v2.0.1.tgz" \
+  "static-vectors-v1.9.3.tgz" \
+  "trivial-backtrace-20230214-git.tgz" \
+  "trivial-do-20220331-git.tgz" \
+  "trivial-features-20250622-git.tgz" \
+  "trivial-garbage-20231021-git.tgz" \
+  "trivial-gray-streams-20241012-git.tgz" \
+  "trivial-mimes-20260101-git.tgz" \
+  "usocket-0.8.9.tgz" \
+  "websocket-driver-20260101-git.tgz" \
+  "xsubseq-20170830-git.tgz"
+do
+  tar xzf "$CWD/$archive" -C lisp-vendor
+done
+
+# Ensure zero prebuilt native binaries exist in lisp-vendor
+find lisp-vendor -type f \( \
+  -name "*.so" -o -name "*.so.*" -o -name "*.dll" -o -name "*.dylib" -o \
+  -name "*.exe" -o -name "*.o" -o -name "*.a" -o -name "*.fasl" \
+\) -delete
+
+export SBCL_HOME="${SBCL_HOME:-/usr/lib${LIBDIRSUFFIX}/sbcl}"
+export HOME="$PWD/.build-home"
+export XDG_CACHE_HOME="$PWD/.build-cache"
+export TMPDIR="$PWD/.build-tmp"
+export NODECODE_BUILD_COMMIT="$NODECODE_COMMIT"
+mkdir -p "$HOME" "$XDG_CACHE_HOME" "$TMPDIR"
+
+export CL_SOURCE_REGISTRY="$PWD:$PWD/cells/context/:$PWD/lisp-vendor//:"
+
+sbcl --dynamic-space-size 4096 --control-stack-size 8MB \
+  --noinform --no-sysinit --no-userinit --non-interactive \
+  --eval '(require :asdf)' \
+  --eval '(asdf:make :nodecode/bin :force (list "nodecode/bin"))'
+
+test -s ./nodecode && test -x ./nodecode
+
+# Stage runtime binary, source tree, and precompiled cell FASLs
+rm -rf _stage
+mkdir -p _stage/src
+cp -a ./nodecode _stage/nodecode
+cp -a ./src _stage/src/src
+cp -a ./cells _stage/src/cells
+cp -a ./nodecode.asd _stage/src/nodecode.asd
+find _stage/src/cells -type d -name test -prune -exec rm -rf {} +
+
+bash tools/build/compile-cells.sh _stage/nodecode _stage/src/cells _stage/src/fasl
+
+# Install under /opt/nodecode (do NOT strip: SBCL appends the Lisp core
+# trailer past ELF sections; stripping corrupts the executable).
+mkdir -p $PKG/opt/$PRGNAM $PKG/usr/bin
+cp -a _stage/nodecode $PKG/opt/$PRGNAM/$PRGNAM
+cp -a _stage/src $PKG/opt/$PRGNAM/src
+chown -R root:root $PKG/opt/$PRGNAM
+find $PKG/opt/$PRGNAM/src -type d -exec chmod 755 {} +
+find $PKG/opt/$PRGNAM/src -type f -exec chmod 644 {} +
+chmod 755 $PKG/opt/$PRGNAM/$PRGNAM
+
+ln -s /opt/$PRGNAM/$PRGNAM $PKG/usr/bin/$PRGNAM
+
+mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
+cp -a LICENSE NOTICE README.md SECURITY.md $PKG/usr/doc/$PRGNAM-$VERSION
+chmod 644 $PKG/usr/doc/$PRGNAM-$VERSION/*
+cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
+
+mkdir -p $PKG/install
+cat $CWD/slack-desc > $PKG/install/slack-desc
+
+cd $PKG
+/sbin/makepkg -l y -c n $OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE

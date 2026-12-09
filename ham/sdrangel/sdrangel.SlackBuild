@@ -107,9 +107,8 @@ cd build
   make install/strip DESTDIR=$PKG
 cd ..
 
-# Clean up $PKG/usr/bin
-rm $PKG/usr/bin/sdrangel-*.mcpb
-rm $PKG/usr/bin/tools.json
+# Fix permissions
+( cd $PKG/usr/bin && chmod 0755 sdrangel-${VERSION}-linux.mcpb tools.json )
 
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
   | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true

@@ -1,12 +1,12 @@
 PRGNAM="vivaldi"
-VERSION="8.3.4191.52"
+VERSION="8.3.4191.57"
 HOMEPAGE="https://vivaldi.com"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://downloads.vivaldi.com/stable/vivaldi-stable_8.3.4191.52-1_amd64.deb \
-                 https://update.vivaldi.com/update/1.0/relnotes/8.3.4191.52.html"
-MD5SUM_x86_64="5dbec70ea961d11d413a3625dcdc9902 \
-               e5899eee1fa98538116b22a351e5f51e"
+DOWNLOAD_x86_64="https://downloads.vivaldi.com/stable/vivaldi-stable_8.3.4191.57-1_amd64.deb \
+                 https://update.vivaldi.com/update/1.0/relnotes/8.3.4191.57.html"
+MD5SUM_x86_64="208f8eb76c107d4b4217ca9195ea1281 \
+               54346cd7ff8a7b18e941e5ce23ea98c5"
 REQUIRES=""
 MAINTAINER="Ruari Oedegaard"
 EMAIL="sbo@ruari.com"

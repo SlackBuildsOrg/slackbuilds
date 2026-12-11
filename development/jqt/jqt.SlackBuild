@@ -52,14 +52,16 @@ OUTPUT=${OUTPUT:-/tmp}
 
 if [ "$ARCH" = "i586" ]; then
   LIBDIRSUFFIX=""
+  ARCHTYPE=x86
 elif [ "$ARCH" = "i686" ]; then
   LIBDIRSUFFIX=""
+  ARCHTYPE=x86
 elif [ "$ARCH" = "x86_64" ]; then
   LIBDIRSUFFIX="64"
-elif [ "$ARCH" = "aarch64" ]; then
-  LIBDIRSUFFIX="64"
+  ARCHTYPE=x86_64
 else
   LIBDIRSUFFIX=""
+  ARCHTYPE=x86
 fi
 
 set -e
@@ -87,7 +89,7 @@ make
 
 cd ..
 mkdir -p $PKG/usr/bin $PKG/usr/lib${LIBDIRSUFFIX}/j-lang/bin
-cp --no-dereference --preserve=links ./bin/linux-${ARCH}/release/* $PKG/usr/lib${LIBDIRSUFFIX}/j-lang/bin
+cp --no-dereference --preserve=links ./bin/linux-${ARCHTYPE}/release/* $PKG/usr/lib${LIBDIRSUFFIX}/j-lang/bin
 
 cd "$PKG/usr/bin"
 ln -s "../lib${LIBDIRSUFFIX}/j-lang/bin/jqt" jqt

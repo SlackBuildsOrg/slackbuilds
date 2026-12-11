@@ -1,7 +1,7 @@
 PRGNAM="jqt"
 VERSION="2.5.3"
 HOMEPAGE="http://www.jsoftware.com"
-DOWNLOAD="https://github.com/jsoftware/qtide/archive/refs/tags/build95.tar.gz"
+DOWNLOAD="https://github.com/jsoftware/qtide/archive/build95/qtide-build95.tar.gz"
 MD5SUM="6e1ac8a32836049ec30aede0d4fc7c02"
 DOWNLOAD_x86_64=""
 MD5SUM_x86_64=""

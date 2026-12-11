@@ -25,7 +25,6 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=j-lang
-ARCHNAME=build
 ARCH_SRCDIR=jsource-build
 ARCHVERSION=${ARCHVERSION:-96}
 VERSION=${VERSION:-9.6.1}
@@ -71,7 +70,7 @@ cd $TMP
 
 rm -rf ${ARCH_SRCDIR}${ARCHVERSION}
 
-tar xvf $CWD/${ARCHNAME}${ARCHVERSION}.tar.gz --no-same-owner
+tar xvf $CWD/${ARCH_SRCDIR}${ARCHVERSION}.tar.gz --no-same-owner
 cd ${ARCH_SRCDIR}${ARCHVERSION}
 
 find . ! -type l    -a \( \

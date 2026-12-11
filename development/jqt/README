@@ -55,9 +55,3 @@ Please note, that attempt to update all addons at once from the
 J console using the 'jpkg' facility may cause to replace Jqt binaries
 with vendor's one. In this case re-installing of the 'jqt' package 
 would help.
-
-
-
-
-
-  

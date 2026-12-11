@@ -26,7 +26,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=ppsspp
-VERSION=${VERSION:-1.20.4}
+VERSION=${VERSION:-2.0.2}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -78,50 +78,19 @@ find -L . \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
 
-# Don't force explicit ccache invocation.
-sed -i -e '/include(ccache)/d' CMakeLists.txt
-
 # set git-version
 sed -i "s/unknown/${VERSION}/" git-version.cmake
 
 SYSTEM_FFMPEG=${SYSTEM_FFMPEG:-OFF}
-if [ "$SYSTEM_FFMPEG" = "OFF" ]; then
-    cd ffmpeg
-    if [ "$ARCH" = "i586" ]; then
-	./linux_x86.sh
-    elif [ "$ARCH" = "x86_64" ]; then
-	./linux_x86-64.sh
-    elif [ "$ARCH" = "arm" ]; then
-	./linux_arm64_native.sh
-    else
-	./linux_"${ARCH}".sh
-    fi
-    cd ..
-fi
-
-if [ "${QT:-OFF}" = "ON" ]; then
-    cmake -B build-qt \
-	-DCMAKE_C_FLAGS:STRING="$SLKCFLAGS" \
-	-DCMAKE_CXX_FLAGS:STRING="$SLKCFLAGS" \
-	-DCMAKE_INSTALL_PREFIX=/usr \
-	-DCMAKE_SKIP_RPATH=TRUE \
-	-DUSING_QT_UI=ON \
-	-DUSE_SYSTEM_LIBZIP=ON \
-	-DUSE_SYSTEM_FFMPEG="${SYSTEM_FFMPEG}" \
-	-DUSE_DISCORD=OFF \
-	-DUSE_SYSTEM_ZSTD=ON \
-	-DCMAKE_BUILD_TYPE=Release
-    make -C build-qt
-    install -Dm755 build-qt/PPSSPPQt -t $PKG/usr/bin/
-    install -Dm644 build-qt/ppsspp.desktop $PKG/usr/share/applications/PPSSPPQt.desktop
-fi
 
 cmake -B build-sdl \
     -DCMAKE_C_FLAGS:STRING="$SLKCFLAGS" \
     -DCMAKE_CXX_FLAGS:STRING="$SLKCFLAGS" \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DCMAKE_SKIP_RPATH=TRUE \
-    -DUSING_QT_UI=OFF \
+    -DBUILD_EXTERNAL=ON \
+    -DUSE_CCACHE=OFF \
+    -DHEADLESS=ON \
     -DUSE_SYSTEM_LIBZIP=ON \
     -DUSE_SYSTEM_FFMPEG="${SYSTEM_FFMPEG}" \
     -DUSE_DISCORD=OFF \

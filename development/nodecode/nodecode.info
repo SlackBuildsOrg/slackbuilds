@@ -1,0 +1,110 @@
+PRGNAM="nodecode"
+VERSION="0.1.22"
+HOMEPAGE="https://nodecode.ai/"
+DOWNLOAD="UNSUPPORTED"
+MD5SUM=""
+DOWNLOAD_x86_64="https://github.com/nodecode-ai/nodecode/archive/v0.1.22/nodecode-0.1.22.tar.gz \
+                 https://github.com/nodecode-ai/cells/archive/01ba679bf9063cfa4999ec492bfbad69f5fc37b7/cells-01ba679bf9063cfa4999ec492bfbad69f5fc37b7.tar.gz \
+                 https://beta.quicklisp.org/archive/alexandria/2024-10-12/alexandria-20241012-git.tgz \
+                 https://beta.quicklisp.org/archive/babel/2026-01-01/babel-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/bordeaux-threads/2024-10-12/bordeaux-threads-v0.9.4.tgz \
+                 https://beta.quicklisp.org/archive/cffi/2026-01-01/cffi-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/chipz/2023-06-18/chipz-20230618-git.tgz \
+                 https://beta.quicklisp.org/archive/chunga/2026-01-01/chunga-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/cl+ssl/2026-01-01/cl+ssl-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/cl-base64/2020-10-16/cl-base64-20201016-git.tgz \
+                 https://beta.quicklisp.org/archive/cl-cookie/2024-10-12/cl-cookie-20241012-git.tgz \
+                 https://beta.quicklisp.org/archive/cl-fad/2022-02-20/cl-fad-20220220-git.tgz \
+                 https://beta.quicklisp.org/archive/cl-jpeg/2023-02-14/cl-jpeg-20230214-git.tgz \
+                 https://beta.quicklisp.org/archive/cl-ppcre/2025-06-22/cl-ppcre-20250622-git.tgz \
+                 https://beta.quicklisp.org/archive/cl-sqlite/2019-08-13/cl-sqlite-20190813-git.tgz \
+                 https://beta.quicklisp.org/archive/cl-utilities/2010-10-06/cl-utilities-1.2.4.tgz \
+                 https://beta.quicklisp.org/archive/clack/2025-06-22/clack-20250622-git.tgz \
+                 https://beta.quicklisp.org/archive/closer-mop/2026-01-01/closer-mop-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/dexador/2026-01-01/dexador-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/event-emitter/2024-10-12/event-emitter-20241012-git.tgz \
+                 https://beta.quicklisp.org/archive/fast-http/2024-10-12/fast-http-20241012-git.tgz \
+                 https://beta.quicklisp.org/archive/fast-io/2022-11-06/fast-io-20221106-git.tgz \
+                 https://beta.quicklisp.org/archive/fast-websocket/2024-10-12/fast-websocket-20241012-git.tgz \
+                 https://beta.quicklisp.org/archive/flexi-streams/2024-10-12/flexi-streams-20241012-git.tgz \
+                 https://beta.quicklisp.org/archive/global-vars/2014-11-06/global-vars-20141106-git.tgz \
+                 https://beta.quicklisp.org/archive/hunchentoot/2024-10-12/hunchentoot-v1.3.1.tgz \
+                 https://beta.quicklisp.org/archive/idna/2012-01-07/idna-20120107-git.tgz \
+                 https://beta.quicklisp.org/archive/ironclad/2024-10-12/ironclad-v0.61.tgz \
+                 https://beta.quicklisp.org/archive/iterate/2026-01-01/iterate-release-d27d7ff4-git.tgz \
+                 https://beta.quicklisp.org/archive/lack/2026-01-01/lack-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/local-time/2026-01-01/local-time-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/md5/2021-06-30/md5-20210630-git.tgz \
+                 https://beta.quicklisp.org/archive/proc-parse/2019-08-13/proc-parse-20190813-git.tgz \
+                 https://beta.quicklisp.org/archive/quri/2026-01-01/quri-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/rfc2388/2018-08-31/rfc2388-20180831-git.tgz \
+                 https://beta.quicklisp.org/archive/salza2/2021-10-20/salza2-2.1.tgz \
+                 https://beta.quicklisp.org/archive/sha1/2021-10-20/sha1-20211020-git.tgz \
+                 https://beta.quicklisp.org/archive/shasht/2026-01-01/shasht-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/slime/2026-01-01/slime-v2.32.tgz \
+                 https://beta.quicklisp.org/archive/smart-buffer/2021-10-20/smart-buffer-20211020-git.tgz \
+                 https://beta.quicklisp.org/archive/split-sequence/2021-05-31/split-sequence-v2.0.1.tgz \
+                 https://beta.quicklisp.org/archive/static-vectors/2024-10-12/static-vectors-v1.9.3.tgz \
+                 https://beta.quicklisp.org/archive/trivial-backtrace/2023-02-14/trivial-backtrace-20230214-git.tgz \
+                 https://beta.quicklisp.org/archive/trivial-do/2022-03-31/trivial-do-20220331-git.tgz \
+                 https://beta.quicklisp.org/archive/trivial-features/2025-06-22/trivial-features-20250622-git.tgz \
+                 https://beta.quicklisp.org/archive/trivial-garbage/2023-10-21/trivial-garbage-20231021-git.tgz \
+                 https://beta.quicklisp.org/archive/trivial-gray-streams/2024-10-12/trivial-gray-streams-20241012-git.tgz \
+                 https://beta.quicklisp.org/archive/trivial-mimes/2026-01-01/trivial-mimes-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/usocket/2026-01-01/usocket-0.8.9.tgz \
+                 https://beta.quicklisp.org/archive/websocket-driver/2026-01-01/websocket-driver-20260101-git.tgz \
+                 https://beta.quicklisp.org/archive/xsubseq/2017-08-30/xsubseq-20170830-git.tgz"
+MD5SUM_x86_64="1b5fa3666ef14f8274f87965d957e354 \
+               3c4bec63f67d1bcf17fc356fdb7ecbe8 \
+               2443b986cd2760fbd93386311f0dce21 \
+               609c22128de1fd930bdb527d8f985297 \
+               ec2deecfc63871a5b4ab363529103c87 \
+               46e6e20269f4bba0a0cc793af9273a5b \
+               c67e0dd777e6dd9b463bc433a32d90a9 \
+               b961680855c21dd5aab9041ea04b278e \
+               1e9a00edc1179f70c2d7578d2092041f \
+               f556f7c61f785c84abdc1beb63c906ae \
+               91200313704a5acc3fdddf3cada69850 \
+               5caa98f5badf1d84ae385a3937ee2e01 \
+               17459539a013ffcd51037a0e4f9257d5 \
+               e69a132df3bbe5d251737834c0fdbaed \
+               2269773eeb4a101ddd3b33f0f7e05e76 \
+               c3a4ba38b627448d3ed40ce888048940 \
+               28c9f02a500233b229052ba9f929afe8 \
+               fdcca216cc074c9fe1def1a710808c49 \
+               8485928671d5559fa67d6ab2b37cb541 \
+               9cc43944e5c743e3459e44dc8f866c4f \
+               1c5712c1a6f0354befaea34a687951a7 \
+               5a51bb7c1d97e954a5b7a4860a561edb \
+               c22f520bd5ef0518e962105366608d35 \
+               013121c0dae41acea86f82920461279d \
+               dd3153ee75c972a80450aa00644b2200 \
+               3535e411eec4d85803a6cd3903a6a4d5 \
+               85b91a66efe4381bf116cdb5d2b756b6 \
+               366e799f14b3f4f2634aa38e4789102d \
+               e4a2807983dcc8cc0352e34c22b07ca8 \
+               56c2d63aba6f831886dd9ea9f087e758 \
+               ff972a7acd3ad241f852b7bb8cab6433 \
+               ecb1fa8eea6848c2f14fdfeb03d47056 \
+               99bdce79943071267c6a877d8de246c5 \
+               47eae171fde92c6dad63dbb048e78d5a \
+               f57e3c588e5e08210516260e67d69226 \
+               867f3e0543a7e34d1be802062cf4893d \
+               7c911414871884f6ec569ee940701f95 \
+               499b361bb0f834137072701a35bb3e0d \
+               2c6dfa45199fccc931e0a1fb5303976a \
+               d09d02788667d987b3988b6de09d09c3 \
+               871be321b4dbca0a1f958927e9173795 \
+               2623f98032f3e88d9778c9b7ee9416f3 \
+               e4ca5a103fd923b398fd7795b432cbec \
+               911889cba99951fd7b7978f9b42cee3e \
+               9ba12be9b4ecd65797eadf41473989f0 \
+               02da474ff3100c17af38f60a8f651339 \
+               af0d64bafb6032659152a5afab38bfdf \
+               bec4b1b4f215cdcf486083006a441036 \
+               186cd46a3baa9c40bb7be23464deca13 \
+               13ff19a6d64c815bcb1fe902b2160209 \
+               960bb8f329649b6e4b820e065e6b38e8"
+REQUIRES="sbcl"
+MAINTAINER="Foresight Labs"
+EMAIL="hi+ops@nodecode.ai"

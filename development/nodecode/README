@@ -1,0 +1,15 @@
+Nodecode is an open-source AI coding agent CLI written in Common Lisp
+(SBCL). It runs locally as a single persistent process with a terminal
+UI, MCP client and server support, local or remote LLM providers, and
+self-extending cells.
+
+This SlackBuild compiles Nodecode from source completely offline using
+SBCL and precompiles FASLs for all shipped cells. Because SBCL requires
+a 4 GB dynamic space during compilation, this build supports x86_64
+only.
+
+Note: The standalone executable in /opt/nodecode/nodecode appends an
+SBCL Lisp core trailer past its ELF sections, so it must not be
+stripped.
+
+Optional runtime dependency: git (included in Slackware).

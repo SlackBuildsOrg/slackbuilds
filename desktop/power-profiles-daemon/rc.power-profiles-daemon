@@ -1,0 +1,68 @@
+#!/bin/sh
+# /etc/rc.d/rc.power-profiles-daemon
+#
+# Start/stop power-profiles-daemon on Slackware (no systemd).
+# Exposes net.hadess.PowerProfiles / org.freedesktop.UPower.PowerProfiles
+# on the system D-Bus for GNOME Settings/Shell and KDE Plasma to use.
+
+DAEMON=/usr/libexec/power-profiles-daemon
+PIDFILE=/var/run/power-profiles-daemon.pid
+
+ppd_start() {
+  if [ ! -x "$DAEMON" ]; then
+    echo "power-profiles-daemon: $DAEMON not found or not executable."
+    return 1
+  fi
+  if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
+    echo "power-profiles-daemon is already running."
+    return 0
+  fi
+  echo "Starting power-profiles-daemon:  $DAEMON"
+  "$DAEMON" &
+  echo $! > "$PIDFILE"
+}
+
+ppd_stop() {
+  if [ -f "$PIDFILE" ]; then
+    echo "Stopping power-profiles-daemon..."
+    kill "$(cat "$PIDFILE")" 2>/dev/null
+    rm -f "$PIDFILE"
+  else
+    killall power-profiles-daemon 2>/dev/null
+  fi
+}
+
+ppd_restart() {
+  ppd_stop
+  sleep 1
+  ppd_start
+}
+
+ppd_status() {
+  if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
+    echo "power-profiles-daemon is running (PID $(cat "$PIDFILE"))."
+  else
+    echo "power-profiles-daemon is not running."
+  fi
+}
+
+case "$1" in
+  start)
+    ppd_start
+    ;;
+  stop)
+    ppd_stop
+    ;;
+  restart)
+    ppd_restart
+    ;;
+  status)
+    ppd_status
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart|status}"
+    exit 1
+    ;;
+esac
+
+exit 0

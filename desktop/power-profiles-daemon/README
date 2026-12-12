@@ -1,0 +1,46 @@
+power-profiles-daemon makes power-profile switching (Power Saver / Balanced /
+Performance) available over D-Bus. It's the backend GNOME Settings/Shell and
+KDE Plasma's System Settings and battery widget use to offer that switcher,
+and it ships a "powerprofilesctl" command-line tool for scripting, e.g.:
+
+  powerprofilesctl launch make
+
+This daemon normally runs under systemd. Slackware doesn't use systemd, so
+this package starts it with a SysVinit script instead:
+
+  - etc/rc.d/rc.power-profiles-daemon is installed but NOT enabled.
+    After installing the package, make it executable:
+
+      chmod +x /etc/rc.d/rc.power-profiles-daemon
+
+  - Start it at boot by adding this line to /etc/rc.d/rc.local
+    (create it and "chmod +x" it if it doesn't already exist):
+
+      /etc/rc.d/rc.power-profiles-daemon start
+
+      echo '/etc/rc.d/rc.power-profiles-daemon start' >> /etc/rc.d/rc.local
+
+  - Start it immediately without rebooting:
+
+      /etc/rc.d/rc.power-profiles-daemon start
+
+Verify it's running:
+
+  powerprofilesctl
+  # or:
+  gdbus introspect --system --dest net.hadess.PowerProfiles \
+    --object-path /net/hadess/PowerProfiles
+
+powerprofilesctl should list the available profiles (power-saver, balanced,
+and, on supported hardware, performance) and which one is active.
+
+Notes:
+
+  - Don't run this alongside system76-power or TLP: they fight over the
+    same "power profile" D-Bus role. Pick one.
+  - Switching profiles from a desktop applet without being prompted for a
+    password requires a running polkit authority agent (polkit-kde-agent-1,
+    polkit-gnome, etc.) and polkit itself; both are required but not listed
+    under REQUIRES since they're part of a full Slackware install.
+  - The daemon stores the active profile across restarts in
+    /var/lib/power-profiles-daemon/state.ini, which this package creates.

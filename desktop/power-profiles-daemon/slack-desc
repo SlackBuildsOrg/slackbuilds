@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easy to edit a package description.
+# Line up the first '|' above the ':' on your first line, then type your
+# description after the ':'. You must make exactly 11 lines for the
+# formatting to be correct. It's also customary to leave one space after
+# the ':' except on otherwise blank lines.
+
+#            |-----handy-ruler------------------------------------------------------|
+power-profiles-daemon: power-profiles-daemon (D-Bus power profile switcher)
+power-profiles-daemon:
+power-profiles-daemon: power-profiles-daemon lets desktops switch between Power
+power-profiles-daemon: Saver, Balanced, and Performance power modes over D-Bus.
+power-profiles-daemon: It backs the profile switcher in GNOME Settings/Shell
+power-profiles-daemon: and KDE Plasma System Settings and battery widget,
+power-profiles-daemon: supports Intel/AMD P-State, cpufreq, and ACPI
+power-profiles-daemon: platform_profile drivers, and ships a powerprofilesctl
+power-profiles-daemon: command-line tool for scripting.
+power-profiles-daemon:
+power-profiles-daemon:

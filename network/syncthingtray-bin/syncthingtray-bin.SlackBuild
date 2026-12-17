@@ -61,7 +61,7 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $PRGNAM
-tar xvf $CWD/$PRGNAM-$VERSION-x86_64-pc-linux-gnu.tar.xz --no-same-owner
+tar xvf $CWD/$SRCNAM-$VERSION-x86_64-pc-linux-gnu.tar.xz --no-same-owner
 cd $PRGNAM
 find . ! -type l    -a \( \
   \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \

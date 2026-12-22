@@ -5,6 +5,6 @@ DOWNLOAD="https://github.com/pcb2gcode/pcb2gcode/archive/v3.3.0/pcb2gcode-3.3.0.
 MD5SUM="957f071915a1f5552c21fde995eee18d"
 DOWNLOAD_x86_64=""
 MD5SUM_x86_64=""
-REQUIRES="gerbv"
+REQUIRES="gerbv nlohmann_json"
 MAINTAINER="Heiko Rosemann"
 EMAIL="heiko.rosemann@web.de"

@@ -28,7 +28,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 PRGNAM=boinc
 VERSION=${VERSION:-8.2.11}
 BRANCH=${BRANCH:-8.2}
-BUILD=${BUILD:-1}
+BUILD=${BUILD:-2}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -103,7 +103,7 @@ CXXFLAGS="$SLKCFLAGS" \
   --disable-shared \
   $do_mgr \
   --with-x \
-  --with-wx-config=/usr/lib$LIBDIRSUFFIX/wx/config/gtk3-unicode-3.2 \
+  --with-wx-config=/usr/lib$LIBDIRSUFFIX/wx/config/gtk3-unicode-3.4 \
   --build=$ARCH-slackware-linux
 
 make

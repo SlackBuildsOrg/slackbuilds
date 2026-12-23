@@ -1,8 +1,12 @@
 PRGNAM="wxWidgets"
-VERSION="3.2.12"
+VERSION="3.4.0"
 HOMEPAGE="http://www.wxwidgets.org"
-DOWNLOAD="https://github.com/wxWidgets/wxWidgets/archive/v3.2.12/wxWidgets-3.2.12.tar.gz"
-MD5SUM="d993be96307dcc540d3c0fc0ac077909"
+DOWNLOAD="https://github.com/wxWidgets/wxWidgets/archive/v3.4.0/wxWidgets-3.4.0.tar.gz \
+          https://github.com/wxWidgets/scintilla/archive/0b90f31ced23241054e8088abb50babe9a44ae67/scintilla-0b90f31ced23241054e8088abb50babe9a44ae67.zip \
+          https://github.com/wxWidgets/lexilla/archive/e2b749b72440213e010e6c2c0b89a2e4c33fed2f/lexilla-e2b749b72440213e010e6c2c0b89a2e4c33fed2f.zip"
+MD5SUM="b6bb76597b08160d1089459a815d4f0c \
+        8f2281ef7961e4c0bf2d0eb753c7eb2f \
+        e7fc5fac11c2f3c76a301f0d53672397"
 DOWNLOAD_x86_64=""
 MD5SUM_x86_64=""
 REQUIRES="webkit2gtk4.1 nanosvg"

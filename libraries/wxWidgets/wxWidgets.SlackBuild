@@ -2,7 +2,7 @@
 
 # Slackware build script for wxWidgets
 
-# Copyright 2023-2025 Willy Sudiarto Raharjo <willysr@slackbuilds.org>
+# Copyright 2023-2026 Willy Sudiarto Raharjo <willysr@slackbuilds.org>
 # All rights reserved.
 #
 # Redistribution and use of this script, with or without modification, is
@@ -25,7 +25,9 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=wxWidgets
-VERSION=${VERSION:-3.2.12}
+VERSION=${VERSION:-3.4.0}
+SCINITILLA_VER="0b90f31ced23241054e8088abb50babe9a44ae67"
+LEXILLA_VER="e2b749b72440213e010e6c2c0b89a2e4c33fed2f"
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -61,13 +63,6 @@ else
   LIBDIRSUFFIX=""
 fi
 
-# Check for STL
-if [ "${STL:-no}" = "yes" ]; then
-  stl="ON"
-else
-  stl="OFF"
-fi
-
 set -e
 
 rm -rf $PKG
@@ -85,6 +80,12 @@ find -L . \
 
 sed -i "s|prefix}/lib|prefix}/lib$LIBDIRSUFFIX|" build/cmake/config.cmake
 
+cd src/stc/scintilla
+bsdtar --strip-components=1 -xf $CWD/scintilla-$SCINITILLA_VER.zip
+cd ../lexilla
+bsdtar --strip-components=1 -xf $CWD/lexilla-$LEXILLA_VER.zip
+cd ../../../
+
 if [ -z "$INTERFACE" ]; then
 cmake -B build-gtk3 \
     -DCMAKE_C_FLAGS:STRING="$SLKCFLAGS" \
@@ -101,7 +102,6 @@ cmake -B build-gtk3 \
     -DwxUSE_LIBLZMA=sys \
     -DwxUSE_LIBMSPACK=ON \
     -DwxUSE_NANOSVG=sys \
-    -DwxUSE_STL=$stl \
     -DwxUSE_WEBVIEW_WEBKIT=ON \
     -DwxUSE_WEBVIEW=ON \
     -DwxUSE_PRIVATE_FONTS=ON \
@@ -125,7 +125,6 @@ cmake -B build-qt5 \
     -DwxUSE_LIBLZMA=sys \
     -DwxUSE_LIBMSPACK=ON \
     -DwxUSE_NANOSVG=sys \
-    -DwxUSE_STL=$stl \
     -DwxUSE_WEBVIEW_WEBKIT=ON \
     -DwxUSE_WEBVIEW=ON \
     -DwxUSE_PRIVATE_FONTS=ON \
@@ -137,11 +136,11 @@ fi
 #Move librarys to their correct location and fix pkgconfig
 if [ "$LIBDIRSUFFIX" != "" ]; then
   sed -i "s/\/lib\//\/lib${LIBDIRSUFFIX}\//g" \
-    $PKG/usr/lib${LIBDIRSUFFIX}/cmake/$PRGNAM-3.2/${PRGNAM}Config.cmake
+    $PKG/usr/lib${LIBDIRSUFFIX}/cmake/$PRGNAM-3.4/${PRGNAM}Config.cmake
   sed -i "s/\/lib\//\/lib${LIBDIRSUFFIX}\//g" \
-    $PKG/usr/lib${LIBDIRSUFFIX}/cmake/$PRGNAM-3.2/${PRGNAM}Targets.cmake
+    $PKG/usr/lib${LIBDIRSUFFIX}/cmake/$PRGNAM-3.4/${PRGNAM}Targets.cmake
   sed -i "s/\/lib\//\/lib${LIBDIRSUFFIX}\//g" \
-    $PKG/usr/lib${LIBDIRSUFFIX}/cmake/$PRGNAM-3.2/${PRGNAM}Targets-release.cmake
+    $PKG/usr/lib${LIBDIRSUFFIX}/cmake/$PRGNAM-3.4/${PRGNAM}Targets-release.cmake
 fi
 
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
@@ -149,9 +148,9 @@ find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | gr
 
 install -Dm644 wxwin.m4 -t $PKG/usr/share/aclocal
 
-# wxWidgets 3.2 provides 2 wx-configs, but we will use GTK by default
-gtk=gtk3-unicode-3.2
-qt=qt-unicode-3.2
+# wxWidgets 3.4 provides 2 wx-configs, but we will use GTK by default
+gtk=gtk3-unicode-3.4
+qt=qt-unicode-3.4
 
 if [ "${INTERFACE:-gtk3}" = "qt" ]; then
   ln -sf ../lib${LIBDIRSUFFIX}/wx/config/$qt $PKG/usr/bin/wx-config

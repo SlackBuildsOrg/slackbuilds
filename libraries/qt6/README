@@ -17,3 +17,6 @@ llvm in current branch, LLVM_OPT could be disabled with LLVM_OPT=OFF.
 
 Qt6 requires 16GB of RAM (1.5-2GB RAM per core approximately) to
 build, and a minimum of 49GB of available disk storage.
+
+By default qt6 on i686 is built without qt3d, qtquick3dphysics,
+qtwebengine.

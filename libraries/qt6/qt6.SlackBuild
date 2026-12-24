@@ -27,7 +27,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=qt6
 SRCNAM=qt-everywhere-src
-VERSION=${VERSION:-6.8.5}
+VERSION=${VERSION:-6.8.6}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -68,6 +68,15 @@ cd $TMP
 rm -rf $SRCNAM-$VERSION
 tar xvf $CWD/qt-everywhere-opensource-src-$VERSION.tar.xz
 cd $SRCNAM-$VERSION
+bsdtar -xvf $CWD/CVE-2026-8168-qtsvg-6.8.zip
+bsdtar -xvf $CWD/CVE-2026-97845-qt5compat-6.8.zip
+bsdtar -xvf $CWD/CVE-2026-100140-qt5compat-6.8.zip
+bsdtar -xvf $CWD/CVE-2026-105925-qt5compat-6.8.zip
+bsdtar -xvf $CWD/CVE-2026-105939-qtwebsockets-6.8.zip
+bsdtar -xvf $CWD/CVE-2026-114369-qtwebsockets-6.8.zip
+bsdtar -xvf $CWD/CVE-2026-131915-qtbase-6.8.zip
+bsdtar -xvf $CWD/CVE-2026-141140-qtremoteobjects-6.8.zip
+bsdtar -xvf $CWD/CVE-2026-141237-qtremoteobjects-6.8.zip
 chown -R root:root .
 find -L . \
  \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
@@ -98,6 +107,8 @@ if [ "$ARCH" = "i686" ]; then
     patch -Np1 -i $CWD/disable_32bit_node_check.patch
     patch -Np1 -i $CWD/support-i386.patch
     popd
+    # Workaround: error: '-fcf-protection' is not compatible with this target
+    QTWEBENGINE="-skip qtwebengine"
     # SIMD Fix for qtmultimedia
     sed -e "/^#elif defined(Q_CC_GNU_ONLY)/s/.*/& \&\& 0/" \
 	-i qtbase/src/corelib/global/qtypes.h
@@ -105,12 +116,6 @@ if [ "$ARCH" = "i686" ]; then
 fi
 
 pushd qtbase
-patch -Np1 -i $CWD/CVE-2026-105923-qtbase-6.8-0001.diff
-patch -Np1 -i $CWD/CVE-2026-105924-qtbase-6.8.diff
-patch -Np1 -i $CWD/CVE-2026-105946-qtbase-6.8-0001.diff
-patch -Np1 -i $CWD/CVE-2026-105946-qtbase-6.8-0002.diff
-patch -Np1 -i $CWD/CVE-2026-105946-qtbase-6.8-0003.diff
-patch -Np1 -i $CWD/CVE-2026-107157-qtbase-6.8.diff
 patch -Np1 -i $CWD/CVE-2026-16762-qtbase-6.8-0001.diff
 patch -Np1 -i $CWD/CVE-2026-16762-qtbase-6.8-0002.diff
 patch -Np1 -i $CWD/CVE-2026-19248-qtbase-6.8.diff
@@ -118,32 +123,85 @@ patch -Np1 -i $CWD/CVE-2026-76151-qtbase-6.8.diff
 patch -Np1 -i $CWD/CVE-2026-78253-qtbase-6.8.diff
 patch -Np1 -i $CWD/CVE-2026-82292-qtbase-6.8.diff
 sed '64,72d' $CWD/CVE-2026-96432-qtbase-6.8.diff | patch -Np1
+patch -Np1 -i $CWD/CVE-2026-105923-qtbase-6.8-0001.diff
+patch -Np1 -i $CWD/CVE-2026-105924-qtbase-6.8.diff
+patch -Np1 -i $CWD/CVE-2026-105943-qtbase-6.8.diff
+patch -Np1 -i $CWD/CVE-2026-105946-qtbase-6.8-0001.diff
+patch -Np1 -i $CWD/CVE-2026-105946-qtbase-6.8-0002.diff
+patch -Np1 -i $CWD/CVE-2026-105946-qtbase-6.8-0003.diff
+patch -Np1 -i $CWD/CVE-2026-107157-qtbase-6.8.diff
+sed '50,89d' $CWD/CVE-2026-116337-qtbase-6.8-0001.diff | patch -Np1
+patch -Np1 -i $CWD/CVE-2026-116337-qtbase-6.8-0002.diff
+sed '76,281d' $CWD/CVE-2026-124632-qtbase-6.8-0001.diff | patch -Np1
+sed '/auto key = / s|std::pair{opaquePaint.p, opaquePaint.insert_root_transform}|qMakePair(opaquePaint.p, opaquePaint.insert_root_transform)|;152,245d' $CWD/CVE-2026-124650-qtbase-6.8.diff | patch -Np1
+sed '48,90d' $CWD/CVE-2026-124670-qtbase-6.8.diff|patch -Np1
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0001.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0002.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0003.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0004.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0005.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0006.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0007.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0008.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0009.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0010.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0011.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0012.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-131915-qtbase-6.8-0013.diff
+patch -Np1 -i $CWD/CVE-2026-134929-qtbase-6.8-0001.diff
+patch -Np1 -i $CWD/CVE-2026-134930-qtbase-6.8-0001.diff
+patch -Np1 -i $CWD/CVE-2026-141946-qtbase-6.8-0001.diff
 popd
 
 pushd qtconnectivity
 patch -Np1 -i $CWD/CVE-2026-13326-qtconnectivity-6.8.diff
+patch -Np1 -i $CWD/CVE-2026-120973-qtconnectivity-6.8-0001.diff
+popd
+
+pushd qthttpserver
+patch -Np1 -i $CWD/CVE-2026-150057-qthttpserver-6.8-0001.diff
 popd
 
 pushd qtsvg
 patch -Np1 -i $CWD/CVE-2026-6210-qtsvg-6.8.diff
-patch -Np1 -i $CWD/CVE-2026-8168-qtsvg-6.8-0000.diff
-patch -Np1 -i $CWD/CVE-2026-8168-qtsvg-6.8-0001.diff
-sed '87s/37,7/37,8/;91d;92s/+/ /;97s/+/ /' $CWD/CVE-2026-8168-qtsvg-6.8-0002.diff | patch -Np1
-patch -Np1 -i $CWD/CVE-2026-8168-qtsvg-6.8-0003.diff
-patch -Np1 -i $CWD/CVE-2026-8168-qtsvg-6.8-0004.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-8168-qtsvg-6.8-0001.diff
+sed '87s/37,7/37,8/;91d;92s/+/ /;97s/+/ /' $TMP/$SRCNAM-$VERSION/CVE-2026-8168-qtsvg-6.8-0002.diff | patch -Np1
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-8168-qtsvg-6.8-0003.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-8168-qtsvg-6.8-0004.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-8168-qtsvg-6.8-0005.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-8168-qtsvg-6.8-0006.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-8168-qtsvg-6.8-0007.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-8168-qtsvg-6.8-0008.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-8168-qtsvg-6.8-0009.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-8168-qtsvg-6.8-0010.diff
+patch -Np1 -i $CWD/CVE-2026-95611-qtsvg-6.8.diff
 popd
 
 pushd qtdeclarative
-patch -Np1 -i $CWD/CVE-2025-12385-qtdeclarative-6.8-0001.diff
-patch -Np1 -i $CWD/CVE-2025-12385-qtdeclarative-6.8-0002.diff
 patch -Np1 -i $CWD/CVE-2025-14576-qtdeclarative-6.8.diff
 sed '158,278d' $CWD/CVE-2026-79616-qtdeclarative-6.8.diff | patch -Np1
+patch -Np1 -i $CWD/CVE-2026-123706-qtdeclarative-6.8.diff
 popd
 
 pushd qt5compat
 patch -Np1 -i $CWD/CVE-2026-9499-qt5compat-6.8.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-97845-qt5compat-6.8-0001.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-97845-qt5compat-6.8-0002.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-97845-qt5compat-6.8-0003.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-97845-qt5compat-6.8-0004.diff
+sed '262,447d' $TMP/$SRCNAM-$VERSION/CVE-2026-97845-qt5compat-6.8-0005.diff|patch -Np1
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-97845-qt5compat-6.8-0006.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-100140-qt5compat-6.8-0001.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-100140-qt5compat-6.8-0002.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-100140-qt5compat-6.8-0003.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-100140-qt5compat-6.8-0004.diff
 patch -Np1 -i $CWD/CVE-2026-101201-qtqt5compat-6.8-0001.diff
 patch -Np1 -i $CWD/CVE-2026-101201-qtqt5compat-6.8-0002.diff
+sed '187,195d' $CWD/CVE-2026-103645-qt5compat-6.8.diff|patch -Np1
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-105925-qt5compat-6.8-0001.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-105925-qt5compat-6.8-0002.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-105925-qt5compat-6.8-0003.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-105925-qt5compat-6.8-0004.diff
 patch -Np1 -i $CWD/CVE-2026-107472-qt5compat-6.8.diff
 patch -Np1 -i $CWD/CVE-2026-107479-qt5compat-6.8.diff
 patch -Np1 -i $CWD/CVE-2026-107590-qt5compat-6.8.diff
@@ -162,14 +220,29 @@ pushd qtmqtt
 sed '52s|1465,8 +1467,16|1451,5 +1453,13|;53,55d' $CWD/CVE-2026-107457-qtmqtt-6.8.diff | patch -Np1
 popd
 
+pushd qtremoteobjects
+patch -Np1 -i $CWD/CVE-2026-127017-qtremoteobjects-6.8.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-141140-qtremoteobjects-6.8-00001.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-141140-qtremoteobjects-6.8-00002.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-141140-qtremoteobjects-6.8-00003.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-141237-qtremoteobjects-6.8-00001.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-141237-qtremoteobjects-6.8-00002.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-141237-qtremoteobjects-6.8-00003.diff
+popd
+
 pushd qtwebsockets
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-105939-qtwebsockets-6.8-00001.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-105939-qtwebsockets-6.8-00002.diff
+patch -Np1 -i $TMP/$SRCNAM-$VERSION/CVE-2026-105939-qtwebsockets-6.8-00003.diff
 sed '38,57d' $CWD/CVE-2026-114366-qtwebsockets-6.8-0001.diff| patch -Np1
+sed '/Q_UNLIKELY(byteAvailable >= maxHeaderLength/ s|>=|>|' $TMP/$SRCNAM-$VERSION/CVE-2026-114369-qtwebsockets-6.8-0001.diff | patch -Np1
+sed '/Q_UNLIKELY(byteAvailable >= maxHeaderLength/ s|>=|>|' $TMP/$SRCNAM-$VERSION/CVE-2026-114369-qtwebsockets-6.8-0002.diff | patch -Np1
 popd
 
 export QT6PREFIX="/usr"
 export CFLAGS="$SLKCFLAGS"
-export CXXFLAGS="$SLKCFLAGS"
-export OPENSOURCE_CXXFLAGS="$SLKCFLAGS"
+export CXXFLAGS="$SLKCFLAGS $CXXFLAGS"
+export OPENSOURCE_CXXFLAGS="$SLKCFLAGS $CXXFLAGS"
 export QTDIR="${TMP}/$SRCNAM-$VERSION"
 
 if [ ! -z "${LD_LIBRARY_PATH}" ]; then
@@ -219,7 +292,7 @@ echo "find_package(BZip2)" >> qtbase/src/CMakeLists.txt
   -DINSTALL_DOCDIR=$QT6PREFIX/doc/$PRGNAM-${VERSION} \
   -DINSTALL_EXAMPLESDIR=$QT6PREFIX/doc/$PRGNAM-${PKGVER}/examples
 
-ninja || ninja -j1 -v
+ninja
 DESTDIR=$PKG ninja install
 
 pushd "$PKG/$QT6PREFIX/lib${LIBDIRSUFFIX}/$PRGNAM/bin"
@@ -231,6 +304,9 @@ for i in \
     qqem qtplugininfo; do
     ln -sfv "${i}" "${i}${VERSION%.*.*}"
 done
+if [ "$ARCH" = "i686" ]; then
+    unlink "cooker${VERSION%.*.*}"
+fi
 popd
 
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \

@@ -4,3 +4,5 @@ emulators, as well as adding features that other emulators lack.
 
 When using slackware current, CURRENT=ON (default OFF) is required to
 fix build with gcc>=14.
+
+mgba >= 0.11.0 requires qt6, use QT=OFF to build without gui.

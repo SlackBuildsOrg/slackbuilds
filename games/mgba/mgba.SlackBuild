@@ -26,7 +26,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=mgba
-VERSION=${VERSION:-0.10.5}
+VERSION=${VERSION:-0.11.0}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -85,6 +85,9 @@ if [ "${CURRENT:-OFF}" = "ON" ]; then
     CURRENT_CFLAGS=" -Wno-incompatible-pointer-types"
 fi
 
+# https://github.com/mgba-emu/mgba/issues/3956
+patch -Np1 -i $CWD/366c0b96a7ee566db2b171721adab688f2929e2b.patch
+
 mkdir -p build
 cd build
   cmake \
@@ -98,6 +101,7 @@ cd build
     -DUSE_DISCORD_RPC=OFF \
     -DBUILD_UPDATER=OFF \
     -DBUILD_QT=${QT:-ON} \
+    -DSDL_VERSION=2 \
     -DCMAKE_BUILD_TYPE=Release ..
   make
   make install DESTDIR=$PKG

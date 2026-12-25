@@ -28,14 +28,14 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=yamagi-quake2
-VERSION=${VERSION:-8.70}
+VERSION=${VERSION:-8.81}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
-CTFVER=${CTFVER:-1.13}
-XATRIXVER=${XATRIXVER:-2.17}
-ROGUEVER=${ROGUEVER:-2.16}
+CTFVER=${CTFVER:-1.14}
+XATRIXVER=${XATRIXVER:-2.18}
+ROGUEVER=${ROGUEVER:-2.17}
 
 if [ -z "$ARCH" ]; then
   case "$( uname -m )" in

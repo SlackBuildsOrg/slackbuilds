@@ -1,0 +1,52 @@
+#!/bin/bash
+# Slackware build script for repo-tally
+# Copyright 2026 James Temple, Des Moines, Iowa, USA
+# SPDX-License-Identifier: MIT
+cd "$(dirname "$0")" ; CWD=$(pwd)
+PRGNAM=repo-tally
+VERSION=${VERSION:-0.1.0}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+ARCH=noarch
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+set -e
+rm -rf "$PKG"
+mkdir -p "$TMP" "$PKG" "$OUTPUT"
+cd "$TMP"
+rm -rf Repo_Tally-$VERSION
+tar xf "$CWD/Repo_Tally-$VERSION.tar.gz" --no-same-owner
+cd Repo_Tally-$VERSION
+chown -R root:root .
+find . -type f -exec chmod 644 {} +
+find . -type d -exec chmod 755 {} +
+mkdir -p "$PKG/usr/share/$PRGNAM" "$PKG/usr/bin" "$PKG/usr/share/applications"
+install -m644 activity.py analysis_tools.py app.py demo.py downloads.py gui.py integrations.py locking.py traffic.py "$PKG/usr/share/$PRGNAM/"
+cat > "$PKG/usr/bin/repo-tally" <<'WRAPPER'
+#!/bin/sh
+exec /usr/bin/python3 /usr/share/repo-tally/app.py "$@"
+WRAPPER
+chmod 755 "$PKG/usr/bin/repo-tally"
+cat > "$PKG/usr/share/applications/repo-tally.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Repo Tally
+Comment=Local GitHub repository analytics
+Exec=repo-tally
+Icon=utilities-system-monitor
+Terminal=false
+Categories=Development;
+DESKTOP
+mkdir -p "$PKG/usr/doc/$PRGNAM-$VERSION" "$PKG/install"
+cp -a LICENSE README.md docs "$PKG/usr/doc/$PRGNAM-$VERSION/"
+cat "$CWD/$PRGNAM.SlackBuild" > "$PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild"
+cat "$CWD/slack-desc" > "$PKG/install/slack-desc"
+cat "$CWD/doinst.sh" > "$PKG/install/doinst.sh"
+cd "$PKG"
+/sbin/makepkg -l y -c n "$OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"

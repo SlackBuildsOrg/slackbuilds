@@ -1,0 +1,10 @@
+Repo Tally tracks GitHub repository statistics locally, using SQLite
+and the GitHub command line client for authenticated data collection.
+The demo uses synthetic data and does not need a GitHub account.
+
+Launch repo-tally from the desktop or run repo-tally demo.
+For live collection, sign in using gh auth login as your own user.
+This package installs no credentials and starts no automatic collector.
+
+Upstream documents Python 3.10+. This SlackBuild must be qualified
+with the Python and Tk supplied by Slackware 15.0 before submission.

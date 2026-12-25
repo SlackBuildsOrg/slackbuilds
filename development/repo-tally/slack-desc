@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the package name, and the '|'
+# on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':'.
+
+          |-----handy-ruler------------------------------------------------------|
+repo-tally: repo-tally (local GitHub repository analytics)
+repo-tally:
+repo-tally: Repo Tally tracks GitHub repository statistics over time.
+repo-tally: It keeps SQLite history locally and uses GitHub CLI authentication.
+repo-tally: Includes a desktop dashboard, CSV export, and synthetic demo.
+repo-tally:
+repo-tally: Homepage: https://github.com/HoneyBadgerUniverseLLC/Repo_Tally
+repo-tally:
+repo-tally:
+repo-tally:
+repo-tally:

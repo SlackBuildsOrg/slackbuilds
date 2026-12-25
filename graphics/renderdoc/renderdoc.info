@@ -1,11 +1,11 @@
 PRGNAM="renderdoc"
-VERSION="1.31"
+VERSION="1.32"
 HOMEPAGE="https://renderdoc.org/"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/baldurk/renderdoc/archive/v1.31/renderdoc-1.31.tar.gz \
+DOWNLOAD_x86_64="https://github.com/baldurk/renderdoc/archive/v1.32/renderdoc-1.32.tar.gz \
                  https://github.com/baldurk/swig/archive/renderdoc-modified-7/swig-renderdoc-modified-7.tar.gz"
-MD5SUM_x86_64="435c9a5d9408001d2e185f13112e6703 \
+MD5SUM_x86_64="90b448f5ae9c589dd507388c07bb0338 \
                5558ee4e2fcf33b8dceb191ed4795a23"
 REQUIRES=""
 MAINTAINER="Antonio Leal"

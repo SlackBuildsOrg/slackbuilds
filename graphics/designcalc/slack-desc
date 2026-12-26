@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+          |-----handy-ruler------------------------------------------------------|
+designcalc: designcalc (color contrast, print sizes and rem units)
+designcalc:
+designcalc: designcalc does a few calculations for people who prepare graphics
+designcalc: and websites. It checks the contrast of two colors according to WCAG,
+designcalc: converts paper sizes to pixels and back for a given DPI, and turns
+designcalc: pixels into rem units. It works offline.
+designcalc:
+designcalc: Homepage: https://arteontools.com
+designcalc:
+designcalc:
+designcalc:

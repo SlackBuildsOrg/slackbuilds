@@ -1,0 +1,13 @@
+designcalc does a few calculations for people who prepare graphics
+and websites. It checks the contrast of two colors according to WCAG,
+converts paper sizes to pixels and back for a given DPI, and turns
+pixels into rem units. It works offline.
+
+Examples:
+
+  designcalc contrast "#ffffff" "#1d4ed8"
+  designcalc pixels 21 29.7 cm 300
+  designcalc size 3000 2000 300
+  designcalc rem 18
+
+The man page designcalc(1) describes all commands.

@@ -8,12 +8,12 @@
           |-----handy-ruler------------------------------------------------------|
 xsettingsd: xsettingsd (lightweight XSETTINGS implementation)
 xsettingsd:
-xsettingsd:
 xsettingsd: xsettingsd is a small, fast XSETTINGS implementation that can be used
 xsettingsd: with lightweight window managers that don't provide their own
 xsettingsd:
 xsettingsd:
-xsettingsd: https://github.com/derat/xsettingsd
 xsettingsd:
 xsettingsd:
+xsettingsd:
+xsettingsd: Homepage: https://codeberg.org/derat/xsettingsd
 xsettingsd:

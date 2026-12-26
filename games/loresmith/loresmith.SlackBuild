@@ -1,0 +1,63 @@
+#!/bin/bash
+
+# Slackware build script for loresmith
+# Copyright 2026 James Temple, Des Moines, Iowa, USA
+# SPDX-License-Identifier: MIT
+
+cd "$(dirname "$0")" ; CWD=$(pwd)
+PRGNAM=loresmith
+VERSION=${VERSION:-6.0.5}
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+ARCH=${ARCH:-$(uname -m)}
+case "$ARCH" in
+  x86_64) ;;
+  *) echo "Only x86_64 has been tested." >&2; exit 1 ;;
+esac
+
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+export PATH="/opt/rust/bin:$PATH"
+export CARGO_NET_OFFLINE=true
+
+set -e
+
+rm -rf "$PKG"
+mkdir -p "$TMP" "$PKG" "$OUTPUT"
+cd "$TMP"
+rm -rf "LoreSmith-$VERSION"
+tar xf "$CWD/LoreSmith-$VERSION.tar.gz" --no-same-owner
+cd "LoreSmith-$VERSION"
+tar xf "$CWD/$PRGNAM-$VERSION-vendor.tar.xz" --no-same-owner
+find . ! -type l -a \
+  \( -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \( ! -type l -a ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \)
+
+export CARGO_HOME="$PWD/.cargo-home"
+export CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2}
+cargo build --release --workspace --locked --offline
+
+mkdir -p "$PKG/usr/bin" "$PKG/usr/share/$PRGNAM"
+cp -a examples "$PKG/usr/share/$PRGNAM/"
+for bin in loresmith_console loresmith_player loresmith_studio loresmith_workbench; do
+  install -Dm755 "target/release/$bin" "$PKG/usr/bin/$bin"
+  strip --strip-unneeded "$PKG/usr/bin/$bin"
+done
+
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p "$PKGDOC" "$PKG/install"
+cp -a LICENSE README.md CHANGELOG.md "$PKGDOC/"
+cat "$CWD/$PRGNAM.SlackBuild" > "$PKGDOC/$PRGNAM.SlackBuild"
+cat "$CWD/slack-desc" > "$PKG/install/slack-desc"
+
+cd "$PKG"
+/sbin/makepkg -l y -c n "$OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"

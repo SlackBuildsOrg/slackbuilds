@@ -1,0 +1,12 @@
+PRGNAM="loresmith"
+VERSION="6.0.5"
+HOMEPAGE="https://github.com/HoneyBadgerUniverseLLC/LoreSmith"
+DOWNLOAD="UNSUPPORTED"
+MD5SUM=""
+DOWNLOAD_x86_64="https://github.com/HoneyBadgerUniverseLLC/LoreSmith/archive/v6.0.5/LoreSmith-6.0.5.tar.gz \
+        https://github.com/HoneyBadgerUniverseLLC/LoreSmith/releases/download/v6.0.5/loresmith-6.0.5-vendor.tar.xz"
+MD5SUM_x86_64="b5713ae27b7f7f330e5ed06e540baf8a \
+        0876d14ea80e2e388cfd9d23307e94fd"
+REQUIRES="rust-opt"
+MAINTAINER="James Temple"
+EMAIL="james@amiga-fan.net"

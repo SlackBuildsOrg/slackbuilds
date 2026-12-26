@@ -1,0 +1,16 @@
+LoreSmith is a suite for creating and playing interactive fiction.
+It includes graphical Player and Studio, terminal Console and
+Workbench.
+The supplied adventures are installed under
+/usr/share/loresmith/examples.
+Pass the path to an adventure to loresmith_player or
+loresmith_console.
+
+Workbench requires an explicit adventure path outside the source
+tree. For example, copy the installed demo to a writable location
+before editing:
+
+  cp /usr/share/loresmith/examples/adventures/demo_adventure.json .
+  loresmith_workbench --file demo_adventure.json
+
+Only x86_64 has been tested.

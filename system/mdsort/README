@@ -1,0 +1,3 @@
+mdsort updates, moves or deletes maildir messages following conditions
+and rules defined in a config file, whose syntax is described in the
+'mdsort.conf' manpage.

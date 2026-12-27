@@ -24,7 +24,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=dopamine-bin
-VERSION=${VERSION:-3.0.13}
+VERSION=${VERSION:-3.0.14}
 SRCNAM=Dopamine-"$VERSION"
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
@@ -59,13 +59,6 @@ unsquashfs "$CWD"/"$SRCNAM".snap
 cp -R squashfs-root/* "$PKG"/opt/Dopamine/
 popd || exit
 
-# Fix absolute python3 symlink to relative
-PYTHON_BIN="$PKG/opt/Dopamine/resources/app.asar.unpacked/node_modules/register-scheme/build/node_gyp_bins/python3"
-if [ -L "$PYTHON_BIN" ] && [ "$(readlink "$PYTHON_BIN")" = "/usr/bin/python3" ]; then
-    rm "$PYTHON_BIN"
-    ln -s python3 "$PYTHON_BIN"
-fi
-
 mkdir -p $PKG/usr/bin
 cat $CWD/dopamine > $PKG/usr/bin/dopamine
 chmod +x $PKG/usr/bin/dopamine
@@ -76,7 +69,11 @@ chmod 0644 $PKG/usr/share/applications/dopamine.desktop
 
 rm -rf $PKG/opt/Dopamine/{data-dir,gnome-platform,scripts}
 
-find $PKG/opt/Dopamine/ -type f -name "*.so*" -exec chmod 755 {} \;
+# Keep only the glibc x86_64 prebuilt module
+find $PKG/opt/Dopamine/resources/app.asar.unpacked/node_modules/better-sqlite3/prebuilds \
+  -type f ! -name "linux-x64.node" -delete
+
+find $PKG/opt/Dopamine/ -type f \( -name "*.so*" -o -name "*.node" \) -exec chmod 755 {} \;
 
 
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \

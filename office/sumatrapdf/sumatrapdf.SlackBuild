@@ -26,6 +26,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=sumatrapdf
 VERSION=${VERSION:-20261226_938a3f406d}
+COMMIT_ID=938a3f406d4a78fe511a22a01c44710d3bc2795f
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -52,9 +53,9 @@ set -e
 rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
-rm -rf $PRGNAM-$VERSION
-tar xf $CWD/$PRGNAM-$VERSION.tar.lz --no-same-owner
-cd $PRGNAM-$VERSION
+rm -rf $PRGNAM-$COMMIT_ID
+tar xf $CWD/$COMMIT_ID.tar.gz --no-same-owner
+cd $PRGNAM-$COMMIT_ID
 
 if [ -r "$CWD"/"$PRGNAM"-"${VERSION}"-NM.tar.lz ]; then
   echo -n "Unpacking node-modules ... "

@@ -1,0 +1,118 @@
+#!/bin/bash
+
+# Slackware build script for sumatrapdf
+
+# Copyright 2026 Christoph Willing	Sydney, Australia
+# All rights reserved.
+#
+# Redistribution and use of this script, with or without modification, is
+# permitted provided that the following conditions are met:
+#
+# 1. Redistributions of this script must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+#
+#  THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED
+#  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO
+#  EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+#  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+#  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+#  OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+#  WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+#  OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+#  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+cd $(dirname $0) ; CWD=$(pwd)
+
+PRGNAM=sumatrapdf
+VERSION=${VERSION:-2026.12.27}
+COMMIT_ID=d4689cb378c37db32e7642b2cdca37eb6aa17ce6
+BUILD=${BUILD:-1}
+TAG=${TAG:-_SBo}
+PKGTYPE=${PKGTYPE:-tgz}
+
+if [ -z "$ARCH" ]; then
+  case "$( uname -m )" in
+    i?86) ARCH=i586 ;;
+    arm*) ARCH=arm ;;
+       *) ARCH=$( uname -m ) ;;
+  esac
+fi
+
+if [ ! -z "${PRINT_PACKAGE_NAME}" ]; then
+  echo "$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE"
+  exit 0
+fi
+
+TMP=${TMP:-/tmp/SBo}
+PKG=$TMP/package-$PRGNAM
+OUTPUT=${OUTPUT:-/tmp}
+
+set -e
+
+rm -rf $PKG
+mkdir -p $TMP $PKG $OUTPUT
+cd $TMP
+rm -rf $PRGNAM-$COMMIT_ID
+tar xf $CWD/$PRGNAM-$COMMIT_ID.tar.gz --no-same-owner
+cd $PRGNAM-$COMMIT_ID
+
+if [ -r "$CWD"/"$PRGNAM"-"${VERSION}"-NM.tar.lz ]; then
+  echo -n "Unpacking node-modules ... "
+  tar xf "$CWD"/"$PRGNAM"-"${VERSION}"-NM.tar.lz --no-same-owner
+  echo
+else
+  echo "Generating node_modules tarball ... "
+  (cd cmd && bun install)
+  tar cf ${PRGNAM}-${VERSION}-NM.tar cmd/node_modules
+  plzip -9 --output=$CWD/${PRGNAM}-${VERSION}-NM.tar.lz ${PRGNAM}-${VERSION}-NM.tar
+  echo ;
+  echo "Generated tarball of required node_modules";
+  echo "$(md5sum $CWD/${PRGNAM}-${VERSION}-NM.tar.lz)"
+  echo "Remember to upload it"
+  sleep 5
+fi
+
+sed -i -e 's/lpthread"/lpthread", "-ldl"/' cmd/helper/ng-compile.ts
+sed -i -e 's/posix_spawn_file_actions_addclosefrom_np/posix_spawn_file_actions_addclose/' src/ng/UpdateSelf_linux.cpp
+
+find . ! -type l    -a \( \
+  \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \
+  \(   ! -perm /111 -a ! -perm 644 -a -exec chmod -f 644 {} + \) \)
+
+bun cmd/ng-build.ts -rel -linux -clean SumatraPDF
+
+mkdir -p $PKG/usr/bin/
+install -m 0755 out/linux/rel/SumatraPDF $PKG/usr/bin/
+strip --strip-unneeded $PKG/usr/bin/*
+
+for i in 16 24 32 48 64 128 256 ; do
+  install -D -m 0644 src/ng/linux/icons/sumatrapdf-${i}.png \
+	  $PKG/usr/share/icons/hicolor/${i}x${i}/apps/$PRGNAM.png
+done
+
+mkdir -p $PKG/usr/share/applications
+cat <<EOF >$PKG/usr/share/applications/${PRGNAM}.desktop
+[Desktop Entry]
+Name=SumatraPDF
+MimeType=application/pdf;
+GenericName=PDF Viewer
+Exec=SumatraPDF
+Icon=sumatrapdf
+Type=Application
+Terminal=false
+X-KDE-StartupNotify=false
+Categories=Office;
+EOF
+
+PKGDOC=$PKG/usr/doc/$PRGNAM-$VERSION
+mkdir -p $PKGDOC
+cp -a docs/* $PKGDOC
+cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
+
+mkdir -p $PKG/install
+cat $CWD/slack-desc > $PKG/install/slack-desc
+cat $CWD/doinst.sh > $PKG/install/doinst.sh
+
+cd $PKG
+/sbin/makepkg -l y -c n $OUTPUT/$PRGNAM-$VERSION-$ARCH-$BUILD$TAG.$PKGTYPE

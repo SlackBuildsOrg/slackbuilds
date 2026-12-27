@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+                |-----handy-ruler------------------------------------------------------|
+araby-pixel-font: araby-pixel-font (Arabic and Latin pixel typeface)
+araby-pixel-font:
+araby-pixel-font: Araby Pixel is a pixel typeface for Arabic and Latin, drawn on one
+araby-pixel-font: grid. The Arabic letters join in all their forms, lam-alef is a letter
+araby-pixel-font: of its own, and vowel marks are placed by the font. Made for game
+araby-pixel-font: menus, chat screens and small displays.
+araby-pixel-font:
+araby-pixel-font: Homepage: https://arabybot.com/tools/arabic-pixel-font?lang=en
+araby-pixel-font:
+araby-pixel-font:
+araby-pixel-font:

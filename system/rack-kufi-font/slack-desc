@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+              |-----handy-ruler------------------------------------------------------|
+rack-kufi-font: rack-kufi-font (heavy square Kufi for Arabic and Latin)
+rack-kufi-font:
+rack-kufi-font: Rack Kufi is a heavy square Kufi typeface for Arabic, with a Latin of
+rack-kufi-font: the same build. Every stroke and every gap is two cells of one grid.
+rack-kufi-font: The letters join in all their forms and vowel marks are placed by the
+rack-kufi-font: font. Made for headlines, logos, posters and large numbers.
+rack-kufi-font:
+rack-kufi-font: Homepage: https://arabyhost.com/en/tools/kufi-text/
+rack-kufi-font:
+rack-kufi-font:
+rack-kufi-font:

@@ -1,0 +1,14 @@
+rack-kufi-font (heavy square Kufi for Arabic and Latin)
+
+Rack Kufi is a heavy square Kufi typeface for Arabic, with a Latin of
+the same build. Every stroke and every gap is two cells of one grid. The
+letters join in all their forms and vowel marks are placed by the font.
+Made for headlines, logos, posters and large numbers.
+
+It also has Western and Eastern Arabic digits, the Persian and Urdu
+letters peh, tcheh, jeh, veh, keheh and gaf, and Latin for Western
+Europe with kerning.
+
+It is a headline face: below about 20 pixels another font reads better.
+
+The licence is the SIL Open Font License 1.1.

@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+            |-----handy-ruler------------------------------------------------------|
+vardadieniai: vardadieniai (Lithuanian name days calendar)
+vardadieniai:
+vardadieniai: A small command line program that shows whose name day it is in
+vardadieniai: Lithuania: today and tomorrow, on a given date or in a whole month.
+vardadieniai: It also finds the date of a given name, with or without Lithuanian
+vardadieniai: letters. All data is included, no network connection is needed.
+vardadieniai:
+vardadieniai: Homepage: https://dovanasuvardu.lt/vardadieniai/
+vardadieniai:
+vardadieniai:
+vardadieniai:

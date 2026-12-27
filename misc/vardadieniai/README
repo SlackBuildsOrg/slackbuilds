@@ -1,0 +1,16 @@
+vardadieniai (Lithuanian name days calendar)
+
+A small command line program that shows whose name day it is in
+Lithuania. It prints the names for today and tomorrow (Vilnius time),
+for a given date or for a whole month, and finds the date of a given
+name. Lithuanian letters are optional in the search. The output can
+also be JSON.
+
+Usage:
+  vardadieniai                    today and tomorrow
+  vardadieniai 11-09              a given date
+  vardadieniai --vardas Justas    when a name is celebrated
+  vardadieniai --menuo 12         a whole month
+
+The messages and the names are in Lithuanian. All data is included in
+the package, no network connection is needed.

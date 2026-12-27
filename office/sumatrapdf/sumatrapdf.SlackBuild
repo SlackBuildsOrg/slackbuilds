@@ -54,7 +54,7 @@ rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $TMP
 rm -rf $PRGNAM-$COMMIT_ID
-tar xf $CWD/$COMMIT_ID.tar.gz --no-same-owner
+tar xf $CWD/$PRGNAM-$COMMIT_ID.tar.gz --no-same-owner
 cd $PRGNAM-$COMMIT_ID
 
 if [ -r "$CWD"/"$PRGNAM"-"${VERSION}"-NM.tar.lz ]; then

@@ -1,12 +1,12 @@
 PRGNAM="witr"
-VERSION="0.4.0"
+VERSION="0.5.0"
 HOMEPAGE="https://github.com/pranshuparmar/witr"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr-linux-amd64 \
-https://github.com/pranshuparmar/witr/releases/download/v0.4.0/witr.1"
-MD5SUM_x86_64="c27734a1df3ac6ab25859a7ead351bbe \
-24e80bd84ce602e36a94bb737bc0faff"
+DOWNLOAD_x86_64="https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr-linux-amd64 \
+https://github.com/pranshuparmar/witr/releases/download/v0.5.0/witr.1"
+MD5SUM_x86_64="f19b62dee66ecbb68a4123893d0d6278 \
+2407bb21d38cd80b5d08dfe099732841"
 REQUIRES=""
 MAINTAINER="Ioannis Anagnostakis"
 EMAIL="rizitis@gmail.com"

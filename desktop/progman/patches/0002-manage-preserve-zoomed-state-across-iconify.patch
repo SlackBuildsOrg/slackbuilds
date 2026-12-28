@@ -1,0 +1,57 @@
+From 696aedc4c58e081828a7dd70ca15b8a773f229bd Mon Sep 17 00:00:00 2001
+From: Matt1192a <racerpl2017@gmail.com>
+Date: Mon, 14 Sep 2026 22:17:54 -0500
+Subject: [PATCH 2/2] manage: preserve zoomed state across iconify
+
+Unzoom before iconifying so the client keeps its geometry, remember
+the zoom via STATE_ICONIFIED_ZOOMED, and then re-zoom in
+uniconify_client after the window is remapped and STATE_ICONIFIED is
+cleared.
+---
+ manage.c  | 10 ++++++++++
+ progman.h |  1 +
+ 2 files changed, 11 insertions(+)
+
+diff --git a/manage.c b/manage.c
+index 619be8e..749921b 100644
+--- a/manage.c
++++ b/manage.c
+@@ -364,6 +364,11 @@ do_iconify(client_t *c)
+ 	XSetWindowAttributes attrs = { 0 };
+ 	XGCValues gv;
+ 
++	if (c->state & STATE_ZOOMED) {
++		unzoom_client(c);
++		c->state |= STATE_ICONIFIED_ZOOMED;
++	}
++
+ 	adjust_client_order(c, ORDER_ICONIFIED_TOP);
+ 
+ 	if (!c->ignore_unmap)
+@@ -433,6 +438,11 @@ uniconify_client(client_t *c)
+ 	XDestroyWindow(dpy, c->icon_label);
+ 	c->icon_label = None;
+ 
++	if (c->state & STATE_ICONIFIED_ZOOMED) {
++		c->state &= ~STATE_ICONIFIED_ZOOMED;
++		zoom_client(c);
++	}
++
+ 	focus_client(c, FOCUS_FORCE);
+ }
+ 
+diff --git a/progman.h b/progman.h
+index e4176bd..8bff129 100644
+--- a/progman.h
++++ b/progman.h
+@@ -151,6 +151,7 @@ enum {
+ 	STATE_DOCK = (1 << 5),
+ 	STATE_ABOVE = (1 << 6),
+ 	STATE_BELOW = (1 << 7),
++	STATE_ICONIFIED_ZOOMED = (1 << 8),
+ };
+ 
+ /* client_t frame_style */
+-- 
+2.50.2
+

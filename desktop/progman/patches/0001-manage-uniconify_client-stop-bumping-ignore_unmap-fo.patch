@@ -1,0 +1,32 @@
+From ce8e55247c311d8a24fd0d702ca272bd8a811b83 Mon Sep 17 00:00:00 2001
+From: Matt1192a <racerpl2017@gmail.com>
+Date: Mon, 14 Sep 2026 22:16:06 -0500
+Subject: [PATCH 1/2] manage: uniconify_client: stop bumping ignore_unmap for
+ icon destroy
+
+handle_unmap_event only matches c->win, so destroying c->icon never
+produced an UnmapNotify that would decrement the counter.  The two
+increments here leaked and caused later legitimate unmaps of c->win
+to be swallowed and clients to remain zombies.
+---
+ manage.c | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/manage.c b/manage.c
+index d4cf8f0..619be8e 100644
+--- a/manage.c
++++ b/manage.c
+@@ -424,10 +424,8 @@ uniconify_client(client_t *c)
+ 	c->state &= ~STATE_ICONIFIED;
+ 	set_wm_state(c, NormalState);
+ 
+-	c->ignore_unmap++;
+ 	XDestroyWindow(dpy, c->icon);
+ 	c->icon = None;
+-	c->ignore_unmap++;
+ 	if (c->icon_xftdraw) {
+ 		XftDrawDestroy(c->icon_xftdraw);
+ 		c->icon_xftdraw = None;
+-- 
+2.50.2
+

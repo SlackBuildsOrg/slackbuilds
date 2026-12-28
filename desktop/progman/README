@@ -1,24 +1,18 @@
-progman (a simple window manager)
+progman (windows 3.x style window manager for X)
 
-progman is a simple window manager designed to handle the layout
-of windows with a focus on simplicity. It is lightweight, fast,
-and easy to configure, making it ideal for users who prefer
-minimalism.
+progman is a simple X11 window manager modelled after the Windows 3
+era. It's a fork of aewm.
 
-Some of the features include tiling window management,
-customizable keybindings, support for multiple monitors, and
-a small codebase that is easy to modify and extend.
+Note: if you want to customize progman (colors, fonts, menu items),
+you'll want to do this:
 
-A sample configuration file is installed as:
+$ mkdir -p ~/.config/progman
+$ cp /usr/doc/progman-*/progman.ini ~/.config/progman
 
-  /usr/doc/progman-1.0/progman.ini
+...and edit ~/.config/progman/progman.ini with your favorite
+text editor. There are helpful comments in the file. There is no
+system-wide config file, though the defaults are built into the
+binary.
 
-The configuration file is optional. To use it, copy it to:
-
-  ~/.config/progman/progman.ini
-
-Example:
-
-  $ mkdir -p ~/.config/progman
-  $ cp /usr/doc/progman-1.0/progman.ini \
-      ~/.config/progman/progman.ini
+Also, you can run "progman -c /path/to/config.ini" to use a different
+config file.

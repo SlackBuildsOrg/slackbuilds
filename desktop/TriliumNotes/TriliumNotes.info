@@ -1,7 +1,7 @@
 PRGNAM="TriliumNotes"
 VERSION="0.109.0"
 HOMEPAGE="https://triliumnotes.org/"
-DOWNLOAD="https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.0-linux-x64.rpm"
+DOWNLOAD="https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-x64.rpm"
 MD5SUM="e42a820c488e90a24c02f17d2df2a4e8"
 DOWNLOAD_x86_64=""
 MD5SUM_x86_64=""

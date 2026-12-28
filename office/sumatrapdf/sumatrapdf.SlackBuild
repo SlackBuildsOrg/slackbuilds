@@ -25,8 +25,8 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=sumatrapdf
-VERSION=${VERSION:-2026.12.27}
-COMMIT_ID=d4689cb378c37db32e7642b2cdca37eb6aa17ce6
+VERSION=${VERSION:-2026.12.28}
+COMMIT_ID=f7a3e9a143d5541c07c0d225ea25a24e35c549b5
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -73,8 +73,9 @@ else
   sleep 5
 fi
 
-sed -i -e 's/lpthread"/lpthread", "-ldl"/' cmd/helper/ng-compile.ts
-sed -i -e 's/posix_spawn_file_actions_addclosefrom_np/posix_spawn_file_actions_addclose/' src/ng/UpdateSelf_linux.cpp
+sed -i -e \
+  's/posix_spawn_file_actions_addclosefrom_np/posix_spawn_file_actions_addclose/' \
+  src/ng/UpdateSelf_linux.cpp
 
 find . ! -type l    -a \( \
   \(     -perm /111 -a ! -perm 755 -a -exec chmod -f 755 {} + \) -o \

@@ -2,7 +2,8 @@ SumatraPDF is a multi-format (PDF, EPUB, MOBI, CBZ, CBR, FB2, CHM,
 XPS, DjVu) reader for Windows and Linux under (A)GPLv3 license,
 with some code under BSD license (see AUTHORS).
 
-Building for 32bit is currently not supported.
+Due to the dependence on development/bun-bin for compiling,
+building for 32bit is currently not supported.
 
 In order to avoid network access while building, this SlackBuild
 uses a maintainer generated tarball of node modules needed by nodejs

@@ -1,12 +1,12 @@
 PRGNAM="sumatrapdf"
-VERSION="20261226_938a3f406d"
+VERSION="2026.12.27"
 HOMEPAGE="https://github.com/sumatrapdfreader/sumatrapdf"
-DOWNLOAD="UNSUPPORTED"
-MD5SUM=""
-DOWNLOAD_x86_64="https://github.com/sumatrapdfreader/sumatrapdf/archive/938a3f406d4a78fe511a22a01c44710d3bc2795f/sumatrapdf-938a3f406d4a78fe511a22a01c44710d3bc2795f.tar.gz \
-        https://sourceforge.net/projects/slackbuildsdirectlinks/files/sumatrapdf/sumatrapdf-20261226_938a3f406d-NM.tar.lz"
-MD5SUM_x86_64="09c758423ba27c0a6d58da33e9518136 \
-        09ba9d49590d724e28b0778692ea59a2"
+DOWNLOAD="https://github.com/sumatrapdfreader/sumatrapdf/archive/d4689cb378c37db32e7642b2cdca37eb6aa17ce6/sumatrapdf-d4689cb378c37db32e7642b2cdca37eb6aa17ce6.tar.gz \
+        https://sourceforge.net/projects/slackbuildsdirectlinks/files/sumatrapdf/sumatrapdf-2026.12.27-NM.tar.lz"
+MD5SUM="8500cdb15ad6fcd51f7ca93f53742b62 \
+        1665acbc13e22d384007e8e9a74db7e6"
+DOWNLOAD_x86_64=""
+MD5SUM_x86_64=""
 REQUIRES="bun-bin"
 MAINTAINER="Christoph Willing"
 EMAIL="chris.willing@linux.com"

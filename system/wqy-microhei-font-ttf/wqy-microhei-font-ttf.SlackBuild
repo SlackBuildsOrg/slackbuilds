@@ -35,7 +35,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=wqy-microhei-font-ttf
 VERSION=${VERSION:-0.2.0_beta}
-BUILD=${BUILD:-4}
+BUILD=${BUILD:-5}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -69,12 +69,13 @@ find -L . \
  \( -perm 666 -o -perm 664 -o -perm 600 -o -perm 444 -o -perm 440 -o -perm 400 \) \
  -exec chmod 644 {} \+
 
+mkdir -p $PKG/usr/share/fonts/TTF
+
 # for Hangul glyphs
 # https://bugs.debian.org/714641
-xdelta3 -f -d -s wqy-microhei.ttc $CWD/wqy-microhei.ttc.xd3 wqy-microhei.ttc
-
-mkdir -p $PKG/usr/share/fonts/TTF
-cp -a *.ttc $PKG/usr/share/fonts/TTF
+xdelta3 -f -d -s wqy-microhei.ttc \
+	$CWD/wqy-microhei.ttc.xd3 \
+	$PKG/usr/share/fonts/TTF/wqy-microhei.ttc
 
 mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
 cp -a \

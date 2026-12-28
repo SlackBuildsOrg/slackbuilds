@@ -8,6 +8,9 @@
 # Redistribution and use of this script, with or without modification, is
 # permitted provided that the following conditions are met:
 
+# 1. Redistributions of this script must retain the above copyright notice,
+#    this list of conditions and the following disclaimer.
+
 # THIS SOFTWARE IS PROVIDED BY THE AUTHOR "AS IS" AND ANY EXPRESS OR IMPLIED
 # WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
 # MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
@@ -22,11 +25,12 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=canfigger
-VERSION=${VERSION:-0.3.2}
+VERSION=${VERSION:-0.3.3}
 SOURCEARCHIVE=$PRGNAM-$VERSION.tar.xz
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
+TEST="${TEST:-no}"
 
 if [ -z "$ARCH" ]; then
   case "$( uname -m )" in
@@ -73,7 +77,7 @@ if ! echo "$(grep '^MD5SUM=' $CWD/$PRGNAM.info | cut -d'"' -f2)  $CWD/$SOURCEARC
   exit 1
 fi
 
-tar xvf $CWD/$PRGNAM-$VERSION.tar.xz
+tar xvf $CWD/$SOURCEARCHIVE
 cd $PRGNAM-$VERSION
 chown -R root:root .
 find -L . \
@@ -85,8 +89,7 @@ find -L . \
 mkdir build
 cd build
 CFLAGS="$SLKCFLAGS" \
-CXXFLAGS="$SLKCFLAGS" \
-meson .. \
+meson setup .. \
   --buildtype=release \
   --strip \
   --libdir="/usr/lib$LIBDIRSUFFIX" \
@@ -94,6 +97,13 @@ meson .. \
   -Ddocdir=/usr/doc/$PRGNAM-$VERSION
 
 ninja
+
+if [ "$TEST" = "yes" ]; then
+  set -o pipefail
+  mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
+  meson test --print-errorlogs 2>&1 | tee $PKG/usr/doc/$PRGNAM-$VERSION/test_results.txt
+fi
+
 meson install --destdir $PKG
 cd ..
 

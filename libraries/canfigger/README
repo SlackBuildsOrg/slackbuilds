@@ -1,13 +1,15 @@
-# canfigger
+Canfigger is a small C library that parses configuration files. It
+reads a file and represents its contents as a linked list of key-value
+pairs, each of which can carry attributes.
 
-Canfigger is a lightweight C language library designed to parse
-configuration files. It provides functionality to read them and
-represent their contents as a linked list of key-value pairs, along
-with associated attributes for each pair. It also includes utility
-functions for locating standard per-user directories (config, data,
-cache) and joining paths, with support for XDG on Linux/macOS and
-the Windows CSIDL equivalents.
+It also finds the standard directories a program keeps files in
+(config, data, cache, state, and the user's Desktop, Documents and
+Downloads), following the XDG specifications.
 
-website: https://github.com/andy5995/canfigger/
+Build options:
 
-See README.md on the GitHub repo for more info and examples.
+To run the test suite during the build, use TEST=yes:
+
+  TEST=yes ./canfigger.SlackBuild
+
+The results are saved in the package's documentation directory.

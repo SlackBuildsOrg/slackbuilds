@@ -12,3 +12,9 @@ check marks and a few pictures.
 The edges are sharp at 12 pixels and its multiples (24, 36, 48).
 
 The licence is the SIL Open Font License 1.1.
+
+AI ASSISTANCE:
+Parts of this project and SlackBuild were prepared with the assistance
+of AI coding tools. The package was built, installed, used and removed
+on a full Slackware 15.0 system and checked with sbolint and sbopkglint.
+The maintainer takes full responsibility for the submitted files.

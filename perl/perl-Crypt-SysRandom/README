@@ -1,0 +1,5 @@
+perl-Crypt-SysRandom (Perl interface to system randomness)
+
+Crypt::SysRandom - This module uses whatever interface is available to
+procure cryptographically random data from the system. All functions are
+optionally exported.

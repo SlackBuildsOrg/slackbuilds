@@ -25,7 +25,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=jsignpdf
-VERSION=${VERSION:-3.2.1}
+VERSION=${VERSION:-3.3.0}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -47,7 +47,7 @@ TMP=${TMP:-/tmp/SBo}
 PKG=$TMP/package-$PRGNAM
 OUTPUT=${OUTPUT:-/tmp}
 
-# The bundled JavaFX and Brotli native libraries are for x86_64.
+# Keep the bundled JavaFX native libraries for Linux x86_64.
 if [ "$ARCH" != "x86_64" ]; then
   echo "$PRGNAM: only x86_64 is supported by this SlackBuild." >&2
   exit 1

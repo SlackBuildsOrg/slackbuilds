@@ -1,9 +1,9 @@
 PRGNAM="engrampa"
-VERSION="1.28.3"
+VERSION="1.28.7"
 HOMEPAGE="https://wiki.mate-desktop.org/mate-desktop/applications/engrampa/"
-DOWNLOAD="https://github.com/mate-desktop/engrampa/releases/download/v1.28.3/engrampa-1.28.3.tar.xz \
+DOWNLOAD="https://github.com/mate-desktop/engrampa/releases/download/v1.28.7/engrampa-1.28.7.tar.xz \
           https://github.com/mate-desktop/mate-submodules/archive/4074560/mate-submodules-4074560e3642a53ace07b31baaf3f04c060dcd0b.tar.gz"
-MD5SUM="a09b3d7a69e3486f3749e3ef614c2d1d \
+MD5SUM="5750b26e82bee3da4251604e6a21f448 \
         548167f5f5a3c9785150a582e043b06f"
 DOWNLOAD_x86_64=""
 MD5SUM_x86_64=""

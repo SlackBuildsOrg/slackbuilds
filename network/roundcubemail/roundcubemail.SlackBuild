@@ -25,7 +25,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=roundcubemail
-VERSION=${VERSION:-1.7.6}
+VERSION=${VERSION:-1.7.7}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -76,6 +76,8 @@ cp -a \
   README.md CHANGELOG.md docs/*.md \
   $PKGDOC
   rm $PKGDOC/INSTALL.md
+cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
+
 # apache example config
 cat << EOF > $PKGDOC/$PRGNAM-apache.conf
 #<VirtualHost *:443>
@@ -101,7 +103,6 @@ cat << EOF > $PKGDOC/$PRGNAM-apache.conf
 
 </VirtualHost>
 EOF
-cat $CWD/$PRGNAM.SlackBuild > $PKGDOC/$PRGNAM.SlackBuild
 
 mkdir -p $PKG/install
 cat $CWD/slack-desc > $PKG/install/slack-desc

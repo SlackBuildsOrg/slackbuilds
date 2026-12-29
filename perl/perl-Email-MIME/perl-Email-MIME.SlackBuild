@@ -25,7 +25,7 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=perl-Email-MIME
-VERSION=${VERSION:-1.954}
+VERSION=${VERSION:-1.956}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
@@ -89,17 +89,6 @@ perl Makefile.PL \
 make
 make test
 make install DESTDIR=$PKG
-
-# Build method #2
-# requires perl-Module-Build or perl-Module-Build-Tiny
-#perl Build.PL \
-#  --installdirs vendor \
-#  --config installvendorman1dir=/usr/man/man1 \
-#  --config installvendorman3dir=/usr/man/man3
-#./Build
-#./Build test
-#./Build install \
-#  --destdir $PKG
 
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
   | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true

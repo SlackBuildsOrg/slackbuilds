@@ -1,6 +1,12 @@
-Silk is a practical front end to the Slackware package managers
-slackpkg, slapt-get, slapt-src and sbopkg. It implements their most
-common commands and runs them together, with one syntax.
+Silk is a powerful and practical front end to the Slackware package
+managers slackpkg, sbopkg, slapt-get and slapt-src. It implements
+their most common commands and runs them together, with one syntax.
+
+The idea is to handle all just as 'packages', regardless of whether
+they are distributed as binary or source, and manage them through a
+simple and fast user interface. Its power comes from how it handles
+missing libraries, dependencies and notifications, allowing users to
+properly maintain a Slackware installation.
 
 Run "silk" without arguments for the graphical interface: tabs for the
 Slackware release, updates, search and the installed packages, a log
@@ -34,7 +40,3 @@ If building Silk fails because a library "needed by libwx_..." is not
 found, the wxWidgets installation is broken: it was built with a library
 that has since been removed. Rebuild wxWidgets (or reinstall that
 library), then build Silk again.
-
-Upgrading from Silk 1.x: Silk is now written in C++. silk-shell,
-~/.config/silkrc and the 'sl' and 'slapt' links are gone, so Silk no
-longer conflicts with the 'sl' package.

@@ -14,3 +14,8 @@ before editing:
   loresmith_workbench --file demo_adventure.json
 
 Only x86_64 has been tested.
+
+AI ASSISTANCE:
+The  maintainer used AI for assistance with development of this
+application. The maintainer has tested and takes full
+responsibility for the submission.

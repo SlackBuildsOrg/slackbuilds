@@ -8,5 +8,5 @@ The SlackBuild applies a Python 3.9 compatibility patch on Slackware
 Only x86_64 has been tested.
 
 AI ASSISTANCE:
-I used AI for assistance with developing this application.  I tested
-and take full responsibility for my submissions.
+The author used AI for assistance with developing this application.
+The maintainer tested and takes full responsibility for the submission.

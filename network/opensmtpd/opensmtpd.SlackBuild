@@ -27,7 +27,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=opensmtpd
 VERSION=${VERSION:-7.9.0p0}
-BUILD=${BUILD:-2}
+BUILD=${BUILD:-3}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -105,6 +105,9 @@ find -L . \
 
 # patch to check for empty MX host name
 cat $CWD/040_smtpddns.patch.sig | patch -p0 -b
+
+# patch to check SMTP input, authentication state, DNS names and failed memory allocations
+cat $CWD/045_smtpdauth.patch.sig |patch -p0 -b
 
 # pickup files from libressl if it is installed
 CFLAGS="$SLKCFLAGS  -I/usr/include/libressl" \

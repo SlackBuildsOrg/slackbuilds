@@ -26,7 +26,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=Electrum-bin
 VERSION=${VERSION:-4.9.0}
-BUILD=${BUILD:-1}
+BUILD=${BUILD:-2}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -85,7 +85,7 @@ cp -r squashfs-root/ $PKG/opt/$PRGNAM-$VERSION
 # borrowed from the signal-desktop SlackBuild ;)
 GLIBC_VERSION=$(getconf GNU_LIBC_VERSION | awk '{print $2}')
 if (( $( echo "$GLIBC_VERSION < 2.34" | bc -l ) )); then
-  tar -C $PKG/opt/$PRGNAM-$VERSION/ -xvf $CWD/aaa_glibc-solibs-2.42-x86_64-1_slack15.0.txz lib64
+  tar -C $PKG/opt/$PRGNAM-$VERSION/ -xvf $CWD/aaa_glibc-solibs-2.42-x86_64-2_slack15.0.txz lib64
   ( cd $PKG/opt/$PRGNAM-$VERSION/lib64/incoming
     for f in *.so; do
       s=$(readelf -d "$f" 2>/dev/null | sed -n 's/.*SONAME.*\[\(.*\)\]/\1/p')

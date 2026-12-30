@@ -4,9 +4,9 @@ HOMEPAGE="https://electrum.org/"
 DOWNLOAD="UNSUPPORTED"
 MD5SUM=""
 DOWNLOAD_x86_64="https://download.electrum.org/4.9.0/electrum-4.9.0-x86_64.AppImage \
-                 https://mirrors.slackware.com/slackware/slackware64-15.0/testing/packages/binutils-gcc-glibc/aaa_glibc-solibs-2.42-x86_64-1_slack15.0.txz"
+                 https://mirrors.slackware.com/slackware/slackware64-15.0/testing/packages/binutils-gcc-glibc/aaa_glibc-solibs-2.42-x86_64-2_slack15.0.txz"
 MD5SUM_x86_64="2c0623bd5737077b0fb7e0f25b00f4f7 \
-               998e4f6b0f9053fb87fe8065280f43bb"
+               b1820658e2e4bc985c2670edea7c2ab6"
 REQUIRES=""
 MAINTAINER="nomnombtc"
 EMAIL="nomnombtc@arcor.de"

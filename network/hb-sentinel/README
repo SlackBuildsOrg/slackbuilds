@@ -11,5 +11,5 @@ User state remains in "${XDG_DATA_HOME:-$HOME/.local/share}/hb-briefing"
 unless HB_BRIEFING_HOME is set. No service is enabled automatically.
 
 AI ASSISTANCE:
-I used AI for assistance with developing this application.  I tested
-and take full responsibility for my submissions.
+The author used AI for assistance with developing this application.
+The maintaine tested and takes full responsibility for the submission.

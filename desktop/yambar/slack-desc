@@ -9,11 +9,11 @@
 yambar: yambar (status panel for X11 and Wayland)
 yambar:
 yambar: Yambar is a lightweight and configurable status panel for X11 and
-yambar: Wayland inspired in Polybar
+yambar: Wayland inspired in Polybar.
+yambar:
+yambar: Homepage: https://codeberg.org/dnkl/yambar
 yambar:
 yambar:
 yambar:
-yambar:
-yambar: Home: https://codeberg.org/dnkl/yambar
 yambar:
 yambar:

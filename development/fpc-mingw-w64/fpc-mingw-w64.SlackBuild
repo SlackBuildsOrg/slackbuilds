@@ -25,7 +25,7 @@
 cd "$(dirname "$0")" ; CWD=$(pwd)
 
 PRGNAM=fpc-mingw-w64
-VERSION=${VERSION:-3.2.2}
+VERSION=${VERSION:-3.2.4}
 BOOTSTRAPVER=${BOOTSTRAPVER:-3.2.2}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
@@ -102,7 +102,7 @@ rm -rf "$PKG" "$WORK"
 mkdir -p "$TMP" "$PKG" "$OUTPUT" "$WORK" "$BOOTDIR" "$STAGEDIR"
 
 cd "$WORK"
-tar xvf "$CWD/fpcbuild-$VERSION.tar.gz"
+tar xvf "$CWD/fpcbuild-$VERSION.source.tar.gz"
 
 # The official binary archive is used only to create a native temporary
 # compiler. No file from the downloaded binary archive is packaged.
@@ -199,11 +199,9 @@ install -Dm644 "$CWD/fpc-mingw-w64.cfg" \
 
 DOCDIR=$PKG/usr/doc/$PRGNAM-$VERSION
 mkdir -p "$DOCDIR"
-for DOC in COPYING.v2 rtl/COPYING.FPC; do
-  if [ -f "$FPCSRC/$DOC" ]; then
-    cp -a "$FPCSRC/$DOC" "$DOCDIR/"
-  fi
-done
+install -m644 "$FPCSRC/compiler/COPYING.txt" "$DOCDIR/COPYING.GPL"
+install -m644 "$FPCSRC/rtl/COPYING.txt" "$DOCDIR/COPYING.LGPL"
+install -m644 "$FPCSRC/rtl/COPYING.FPC" "$DOCDIR/COPYING.FPC"
 cat "$CWD/README" > "$DOCDIR/README"
 cat "$CWD/$PRGNAM.SlackBuild" > "$DOCDIR/$PRGNAM.SlackBuild"
 

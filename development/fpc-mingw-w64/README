@@ -10,13 +10,14 @@ then rebuilds a native compiler from the packaged source and uses that
 compiler to build both cross compilers. The downloaded bootstrap and
 the temporary native compiler are not installed.
 
-When the fpc package is installed, the cross compilers can be invoked
-through the regular compiler driver:
+To use the cross compilers, add
+'#INCLUDE /etc/fpc-mingw-w64.cfg' to /etc/fpc.cfg or ~/.fpc.cfg.
 
-  fpc -Twin32 hello.pas
-  fpc -Twin64 hello.pas
+Invoke the cross compilers directly:
 
-They can also be invoked directly as ppcross386 and ppcrossx64.
+  ppcross386 -Twin32 hello.pas
+  ppcrossx64 -Twin64 hello.pas
 
-To use the cross compilers standalone, add
-'#INCLUDE /etc/fpc-mingw-w64.cfg' to /etc/fpc.cfg or ~/.fpc.cfg
+If the fpc package is installed, fpc -Pi386 -Twin32 hello.pas
+also selects the 32-bit cross compiler. For Win64, use ppcrossx64
+rather than the native compiler, especially if their versions differ.

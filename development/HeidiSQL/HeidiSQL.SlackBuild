@@ -27,6 +27,7 @@ cd $(dirname $0) ; CWD=$(pwd)
 PRGNAM=HeidiSQL
 VERSION=${VERSION:-12.23}
 BUILD=${BUILD:-1}
+LCL=${LCL:-gtk2}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -63,7 +64,7 @@ find -L . \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
 
 # Build HeidiSQL
-lazbuild "heidisql.lpi" --lazarusdir=/usr/share/lazarus --widgetset=gtk2
+lazbuild "heidisql.lpi" --lazarusdir=/usr/share/lazarus --widgetset=$LCL
 
 # Install HeidiSQL manually since the build system doesn't support targets
 install -D -m 755 out/heidisql $PKG/usr/bin/HeidiSQL

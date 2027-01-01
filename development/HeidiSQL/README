@@ -5,3 +5,15 @@ to be intuitive to use. "Heidi" lets you connect to a variety of
 databases, like MariaDB, MySQL, Microsoft SQL, PostgreSQL, SQLite,
 Interbase and Firebird. Once you are connected, you can edit data and
 structures in these databases.
+
+By default this script builds HeidiSQL with "gtk2" but it can instead
+use "qt5" by following these steps:
+
+1. build and install libqtpas from SlackBuilds.org
+2. build HeidiSQL with the command:
+
+      LCL=qt5 ./HeidiSQL.SlackBuild
+
+3. install HeidiSQL
+
+It is not necesary that lazarus should have been built this way.

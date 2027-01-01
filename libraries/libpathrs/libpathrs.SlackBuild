@@ -104,7 +104,7 @@ EOF
 CARGO_HOME=.cargo \
 CFLAGS="$SLKCFLAGS" \
 CXXFLAGS="$SLKCFLAGS" \
-make release EXTRA_CARGO_FLAGS="--frozen $CARGOTARGET"
+make -j1 release EXTRA_CARGO_FLAGS="--frozen $CARGOTARGET"
 
 ./install.sh \
   DESTDIR=$PKG \

@@ -6,7 +6,7 @@
 # customary to leave one space after the ':' except on otherwise blank lines.
 
  |-----handy-ruler------------------------------------------------------|
-q: q (line-orientated WYSIWYG editor with a powerful macro facility)
+q: q (line-oriented mostly WYSIWYG text editor and programming language)
 q:
 q: Q is a command-line-driven, line-oriented editor with a powerful macro
 q: facility. Q is especially good at editing many files at once:-
@@ -14,6 +14,6 @@ q: Q is always editing a line: either the next command or data.
 q: Either way, almost all control characters do some editing function,
 q: including invoking a Q macro. A rich set of pseudo-macros
 q: enables macros to act like subroutines, perform tests and much more.
-q: Q has a macro debugger to help you write new macros.
+q: Q has a macro debugger to help you write new macros & macro programs.
 q: On starting freshly installed Q, you get a default macro set.
 q: Home page: https://github.com/duncan-roe/q/

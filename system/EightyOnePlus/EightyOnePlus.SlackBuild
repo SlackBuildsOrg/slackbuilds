@@ -25,11 +25,11 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=EightyOnePlus
-VERSION=${VERSION:-1.41.000_9295ef1}
+VERSION=${VERSION:-1.41.000P_20270101_70b4465}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
-COMMIT=${COMMIT:-9295ef19cf5220e7d2132cc8ab56f18f0e53ab30}
+COMMIT=${COMMIT:-70b4465e8fa0b7c51b5751af032ef835569c5488}
 
 if [ -z "$ARCH" ]; then
   case "$( uname -m )" in

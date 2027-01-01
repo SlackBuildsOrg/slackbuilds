@@ -8,10 +8,10 @@
              |-----handy-ruler------------------------------------------------------|
 EightyOnePlus: EightyOnePlus (Sinclair ZX80/ZX81/ZX Spectrum emulator)
 EightyOnePlus:
-EightyOnePlus: EightyOne emulates the Sinclair ZX80, ZX81 and ZX Spectrum range,
+EightyOnePlus: EightyOne+ emulates the Sinclair ZX80, ZX81 and ZX Spectrum range,
 EightyOnePlus: the Timex TS1000/TS1500/TS2068, Lambda 8300, TK85, ZX97 Lite,
 EightyOnePlus: Jupiter Ace and others, with tapes, disks, microdrives, printers,
-EightyOnePlus: sound and hi-res graphics interfaces.  This is EightyOne+, the
+EightyOnePlus: sound and hi-res graphics interfaces.  EightyOne+ is the
 EightyOnePlus: native Linux port (wxWidgets/SDL3) of EightyOne 1.41 by Michael D
 EightyOnePlus: Wynne, Charlie Robson and Paul Farrow.
 EightyOnePlus:

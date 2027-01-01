@@ -1,0 +1,15 @@
+skip-the-rest answers which online software fits a kind of work, a
+number of people and a budget, and what a tool costs for exactly that
+many people. Each price comes with the page of its maker and the day
+it was last seen there.
+
+  skip-the-rest find invoicing for 4 people
+  skip-the-rest cost "Acuity Scheduling" -n 20
+  skip-the-rest compare acuity-scheduling booksy -n 6
+
+With --json it prints the whole answer as data.
+
+It asks the public interface of https://skiptherest.com over the
+network: the words, the number of people and the budget you type are
+sent there, nothing else. No key and no account. It needs nothing but
+python3.

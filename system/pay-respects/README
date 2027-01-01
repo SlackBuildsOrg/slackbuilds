@@ -1,0 +1,10 @@
+pay-respects - Command suggestions, command-not-found and thefuck
+replacement written in Rust
+
+pay-respects has an optional request-ai fallback module, but this
+slackbuild will not include upstream's default URL, key, or model
+setting. That means it is disabled and will not contact a hosted
+service out of the box. If you want to use the AI features, you need
+to set these vars in your shell with your URL, key and model:
+
+_PR_AI_URL, _PR_AI_API_KEY and _PR_AI_MODEL

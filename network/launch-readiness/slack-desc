@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+                |-----handy-ruler------------------------------------------------------|
+launch-readiness: launch-readiness (check a web page before you share it)
+launch-readiness:
+launch-readiness: launch-readiness reads a web page the way a stranger, a chat app and
+launch-readiness: a search engine get it, and says what to mend: a noindex left behind,
+launch-readiness: a share picture that does not open, a page that is empty without
+launch-readiness: scripts, a robots.txt that keeps search engines out, dead links.
+launch-readiness: It works on a local server too and can print JSON.
+launch-readiness:
+launch-readiness: Homepage: https://launchyay.com/check
+launch-readiness:
+launch-readiness:

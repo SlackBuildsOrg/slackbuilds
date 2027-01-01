@@ -1,0 +1,13 @@
+launch-readiness reads a web page the way a stranger, a chat app and
+a search engine get it, and says what to mend before you share the
+link: a noindex left behind, a share picture that does not open, a
+robots.txt that keeps search engines out, a page that is empty
+without scripts, links that end in an error.
+
+It works on a local server too, for example:
+
+  launch-readiness http://localhost:3000
+
+With --json it prints the same as data. Its exit code is 0 when there
+is nothing to mend, 1 when there is and 2 when the page could not be
+read. It only reads, and needs nothing but python3.

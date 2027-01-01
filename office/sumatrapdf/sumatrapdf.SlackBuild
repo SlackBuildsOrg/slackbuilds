@@ -2,7 +2,7 @@
 
 # Slackware build script for sumatrapdf
 
-# Copyright 2026 Christoph Willing	Sydney, Australia
+# Copyright 2027 Christoph Willing	Sydney, Australia
 # All rights reserved.
 #
 # Redistribution and use of this script, with or without modification, is
@@ -25,8 +25,8 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=sumatrapdf
-VERSION=${VERSION:-2026.12.29}
-COMMIT_ID=02f193470dc4b44774ce94963a16e5830cf8cd14
+VERSION=${VERSION:-2027.01.01}
+COMMIT_ID=d4b824ee90b1eaf72d912f57743f790d230bf60f
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}

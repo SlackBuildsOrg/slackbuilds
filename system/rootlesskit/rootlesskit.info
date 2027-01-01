@@ -1,0 +1,12 @@
+PRGNAM="rootlesskit"
+VERSION="3.4.0"
+HOMEPAGE="https://github.com/rootless-containers/rootlesskit"
+DOWNLOAD="UNSUPPORTED"
+MD5SUM=""
+DOWNLOAD_x86_64="https://github.com/rootless-containers/rootlesskit/archive/v3.4.0/rootlesskit-3.4.0.tar.gz \
+          https://github.com/aclemons/sbo-vendor-tarballs/releases/download/rootlesskit-3.4.0/rootlesskit-3.4.0-vendor.tar.gz"
+MD5SUM_x86_64="57a074627a2d9747e482f9d041114a92 \
+        b0f56ec7e6fa11e05de313d99d751679"
+REQUIRES="google-go-lang"
+MAINTAINER="Andrew Clemons"
+EMAIL="andrew.clemons@gmail.com"

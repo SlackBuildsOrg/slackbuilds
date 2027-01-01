@@ -1,0 +1,5 @@
+rootlesskit - Linux-native "fake root" for implementing rootless
+containers
+
+NOTE: google-go-lang is only needed at compile time - not needed for
+runtime.

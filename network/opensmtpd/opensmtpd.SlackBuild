@@ -3,7 +3,7 @@
 # Slackware build script for opensmtpd
 
 # Copyright 2013-2014  Robby Workman, Northport, Alabama, USA
-# Copyright 2015-2024  Richard Narron, California, USA
+# Copyright 2015-2027  Richard Narron, California, USA
 # All rights reserved.
 #
 # Redistribution and use of this script, with or without modification, is
@@ -26,8 +26,8 @@
 cd $(dirname $0) ; CWD=$(pwd)
 
 PRGNAM=opensmtpd
-VERSION=${VERSION:-7.9.0p0}
-BUILD=${BUILD:-2}
+VERSION=${VERSION:-8.0.0p0}
+BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 PKGTYPE=${PKGTYPE:-tgz}
 
@@ -102,9 +102,6 @@ find -L . \
   -o -perm 511 \) -exec chmod 755 {} \; -o \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
-
-# patch to check for empty MX host name
-cat $CWD/040_smtpddns.patch.sig | patch -p0 -b
 
 # pickup files from libressl if it is installed
 CFLAGS="$SLKCFLAGS  -I/usr/include/libressl" \

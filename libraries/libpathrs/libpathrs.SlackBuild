@@ -91,6 +91,11 @@ else
   export LD_LIBRARY_PATH="/opt/rust/lib:$LD_LIBRARY_PATH"
 fi
 
+# On Slackware-15.0 there's no "ld.lld". Luckily, "rust-opt" provides it.
+case "$ARCH" in
+  i?86) export PATH=/opt/rust/lib/rustlib/$ARCH-unknown-linux-gnu/bin/gcc-ld:$PATH ;;
+esac
+
 mkdir -p .cargo
 cat << EOF >> .cargo/config.toml
 [source.crates-io]

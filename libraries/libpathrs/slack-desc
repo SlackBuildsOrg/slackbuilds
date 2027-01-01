@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+         |-----handy-ruler------------------------------------------------------|
+libpathrs: libpathrs (C-friendly API to make path resolution safer on Linux)
+libpathrs:
+libpathrs: This library implements a set of C-friendly APIs (written in Rust)
+libpathrs: to make path resolution within a potentially-untrusted directory safe
+libpathrs: on GNU/Linux. There are countless examples of security
+libpathrs: vulnerabilities caused by bad handling of paths; this library
+libpathrs: provides an easy-to-use set of VFS APIs to avoid those kinds of
+libpathrs: issues.
+libpathrs:
+libpathrs: https://github.com/cyphar/libpathrs
+libpathrs:

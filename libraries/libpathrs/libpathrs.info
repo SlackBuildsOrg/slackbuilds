@@ -1,0 +1,12 @@
+PRGNAM="libpathrs"
+VERSION="0.2.7"
+HOMEPAGE="https://github.com/cyphar/libpathrs"
+DOWNLOAD="https://github.com/cyphar/libpathrs/releases/download/v0.2.7/libpathrs-0.2.7.tar.xz \
+          https://github.com/cyphar/libpathrs/releases/download/v0.2.7/libpathrs.vendor.tar.zst"
+MD5SUM="937fd4ef29d6e27a1ef074904c29a317 \
+        5fe74cddcd1e1d67da827cdf3a89e112"
+DOWNLOAD_x86_64=""
+MD5SUM_x86_64=""
+REQUIRES="rust-opt"
+MAINTAINER="Andrew Clemons"
+EMAIL="andrew.clemons@gmail.com"

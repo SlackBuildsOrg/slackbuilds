@@ -1,19 +1,29 @@
 #!/bin/sh
 
-mkdir -p /run/lldpd
+PIDFILE=/run/lldpd/pid
 
 lldpd_start() {
-  /usr/sbin/lldpd >/dev/null 2>&1
+  mkdir -p /run/lldpd
+  [ -x /usr/sbin/lldpd ] && /usr/sbin/lldpd >/dev/null 2>&1
 }
 
 lldpd_stop() {
-  killall lldpd
+  [ -r "$PIDFILE" ] && kill $(cat "$PIDFILE") 2>/dev/null
 }
 
 lldpd_restart() {
   lldpd_stop
   sleep 1
   lldpd_start
+}
+
+lldpd_status() {
+  if [ -r "$PIDFILE" ] && kill -0 $(cat "$PIDFILE") 2>/dev/null; then
+    echo "lldpd is running with PID $(cat "$PIDFILE")"
+  else
+    echo "lldpd is not running"
+    exit 1
+  fi
 }
 
 case "$1" in
@@ -26,8 +36,12 @@ case "$1" in
   'restart')
     lldpd_restart
   ;;
+  'status')
+    lldpd_status
+  ;;
   *)
-    echo "Usage: $0 start|stop|restart"
+    echo "Usage: $0 start|stop|restart|status"
+    exit 1
   ;;
 esac
 
